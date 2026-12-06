@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Trắc nghiệm KTDN Chương 9 và 10</title>
+<style>
+:root{
+  --bg:#f4f5f9; --card:#ffffff; --ink:#15172b; --ink2:#4a4e66; --muted:#767a92;
+  --line:#dfe1ea; --accent:#1b1f8a; --accent-ink:#ffffff; --accent-soft:#e9eafb;
+  --ok:#137a43; --ok-soft:#e5f5ec; --bad:#b42318; --bad-soft:#fdecea; --warn:#8a5a00; --warn-soft:#fff5dc;
+  --bar:#3a41c6; --track:#e6e7f0; --focus:#5b61ff;
+  --radius:14px; --shadow:0 1px 2px rgba(20,22,50,.06),0 4px 14px rgba(20,22,50,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0f1120; --card:#181b2e; --ink:#eceef8; --ink2:#b8bbd2; --muted:#8c90aa;
+    --line:#2b2f48; --accent:#8f95ff; --accent-ink:#0f1120; --accent-soft:#23264a;
+    --ok:#5fd394; --ok-soft:#14301f; --bad:#ff8a7f; --bad-soft:#3a1714; --warn:#f2c255; --warn-soft:#352a0c;
+    --bar:#8f95ff; --track:#2b2f48; --focus:#a9adff;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:1.35rem;line-height:1.3;margin:6px 0 2px}
+h2{font-size:1.1rem;margin:0 0 10px}
+h3{font-size:1rem;margin:0 0 6px}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:.95rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+label.f{display:block;font-size:.85rem;color:var(--ink2);margin:0 0 4px}
+input[type=text],input[type=password],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.grid3{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.grid3{grid-template-columns:2fr 1fr 1fr}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.seg label{flex:1 1 220px;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.seg input{margin-top:5px;accent-color:var(--accent)}
+.seg small{display:block;color:var(--muted)}
+/* thanh tiến độ */
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 6px}
+.prog{display:flex;align-items:center;gap:12px}
+.prog .t{font-size:.9rem;color:var(--ink2);white-space:nowrap}
+.prog .tr{flex:1;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.prog .fi{height:100%;width:0;background:var(--bar);border-radius:4px;transition:width .2s}
+/* câu hỏi */
+.q{scroll-margin-top:60px}
+.part{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:22px 4px 4px}
+.q .num{display:inline-block;font-weight:700;color:var(--accent);margin-right:4px}
+.q .stem{margin:0 0 10px}
+.fig{margin:8px 0 12px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;cursor:zoom-in;position:relative}
+.fig img{display:block;width:100%;height:auto}
+.fig .figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.fig .hint{display:none;font-size:.75rem;color:#4a4e66;text-align:center;margin:4px 0 0;padding:0 32px}
+.fig.wide .hint{display:block}
+.fig .zoom{position:absolute;right:4px;bottom:4px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;background:rgba(20,22,50,.55);color:#fff;font-size:.85rem;border-radius:6px}
+.fig.small img{max-width:360px;margin:0 auto}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:48px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .L{flex:0 0 28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:var(--ink2)}
+.opt .tx{padding-top:2px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .L{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.graded .opt{cursor:default}
+.opt.isKey{border-color:var(--ok);background:var(--ok-soft)}
+.opt.isKey .L{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.isWrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.isWrong .L{background:var(--bad);border-color:var(--bad);color:#fff}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.skip{background:var(--warn-soft);color:var(--warn)}
+.q.r-ok{border-left:5px solid var(--ok)}
+.q.r-bad{border-left:5px solid var(--bad)}
+.fb{margin-top:12px;padding:12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.95rem}
+.fb b.k{color:var(--ok)}
+.fb .cap{font-size:.85rem;color:var(--ink2);margin:4px 0 0}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:2.1;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0 10px;overflow-wrap:anywhere}
+.code .cl{white-space:pre-wrap;padding-left:1.6em;text-indent:-1.6em}
+select.blank{width:auto;font:inherit;font-weight:700;min-height:36px;max-width:100%;padding:2px 6px;margin:2px 1px;border:1.5px dashed var(--accent);border-radius:8px;background:var(--card);color:var(--accent);vertical-align:middle}
+select.blank.filled{border-style:solid;background:var(--accent-soft)}
+select.blank.act{outline:3px solid var(--focus);outline-offset:1px}
+select.blank.ok{border:2px solid var(--ok);background:var(--ok-soft);color:var(--ok)}
+select.blank.bad{border:2px solid var(--bad);background:var(--bad-soft);color:var(--bad)}
+select.blank:disabled{opacity:1}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:.9rem;min-height:44px;min-width:44px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chip.used{opacity:.4;text-decoration:line-through}
+.graded .chip{pointer-events:none}
+.bankhint{margin:2px 0 0}
+.dtabw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px 0 12px;border:1px solid var(--line);border-radius:10px}
+.dtab{border-collapse:collapse;font-size:.85rem;min-width:100%}
+.dtab th{background:var(--accent-soft);color:var(--ink);text-align:left;padding:6px 10px;white-space:nowrap}
+.dtab td{padding:5px 10px;border-top:1px solid var(--line);white-space:nowrap}
+.optcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.kcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+.gtag{font-size:.75rem;color:var(--muted);display:none;margin-bottom:4px}
+body.graded .gtag{display:block}
+.submitbox{margin-top:16px}
+.warnmsg{color:var(--warn);background:var(--warn-soft);padding:10px 12px;border-radius:10px;margin:10px 0 0;font-size:.95rem}
+/* kết quả */
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score .big{font-size:2.6rem;font-weight:800;line-height:1;color:var(--accent)}
+.score .of{color:var(--ink2)}
+.pass{display:inline-block;margin-top:8px;font-weight:700;padding:6px 12px;border-radius:999px}
+.pass.y{background:var(--ok-soft);color:var(--ok)}
+.pass.n{background:var(--bad-soft);color:var(--bad)}
+.chart{display:grid;gap:12px;margin-top:6px}
+.bar .lab{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.bar .lab span:last-child{color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar .tr{height:14px;background:var(--track);border-radius:4px;margin-top:4px;position:relative}
+.bar .fi{height:100%;background:var(--bar);border-radius:4px;min-width:0}
+.bar .need{font-size:.75rem;font-weight:700;color:var(--bad);margin-left:6px}
+.bar .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink2);opacity:.5;left:70%}
+.legend{font-size:.8rem;color:var(--muted);margin-top:8px}
+.wrong-list{display:grid;gap:8px;margin-top:4px}
+.wrong-list a{color:var(--accent)}
+details.how{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+details.how summary{cursor:pointer;font-weight:600}
+details.how ol{padding-left:20px;margin:10px 0 4px}
+details.how li{margin:6px 0}
+.note{font-size:.85rem;color:var(--ink2)}
+.ai-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--bg)}
+.ai-item h4{margin:0 0 8px;font-size:.95rem}
+.ai-item dl{margin:0}
+.ai-item dt{font-weight:700;font-size:.85rem;color:var(--accent);margin-top:8px}
+.ai-item dd{margin:2px 0 0}
+.ai-item pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre-wrap;word-break:break-word;margin:4px 0 0}
+.plan li{margin:8px 0}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:var(--bad);background:var(--bad-soft);padding:10px 12px;border-radius:10px;margin-top:10px}
+.okmsg{color:var(--ok);background:var(--ok-soft);padding:10px 12px;border-radius:10px;margin-top:10px}
+.hidden{display:none!important}
+/* phóng to hình */
+#lb{position:fixed;inset:0;background:rgba(10,12,25,.92);z-index:50;display:flex;flex-direction:column}
+#lb .bar2{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;font-size:.9rem}
+#lb .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px}
+#lb img{background:#fff;border-radius:6px;display:block;margin:auto;max-width:none}
+#lb button{background:#fff;color:#111;border:0}
+/* tự kiểm tra */
+#selftest table{width:100%;border-collapse:collapse;font-size:.9rem}
+#selftest td,#selftest th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+#selftest table{table-layout:fixed}#selftest td{overflow-wrap:anywhere}#selftest th:last-child,#selftest td:last-child{width:64px}
+.P{color:var(--ok);font-weight:700}.F{color:var(--bad);font-weight:700}
+.eyebrowrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--warn);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);padding:3px 10px;border-radius:999px}
+.pill .dot{width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cap-lab{display:block;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+#aiSetup h2{font-size:1.25rem;margin:0 0 6px}
+.keystate{font-size:.9rem;font-weight:600}
+.keystate.ok{color:var(--ok)} .keystate.bad{color:var(--bad)} .keystate.wait{color:var(--ink2);font-weight:400}
+footer{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
+@media print{
+  .sticky,.noprint,#aiSetup,#aiResult,details.how{display:none!important}
+  body{background:#fff;color:#000}
+  .card{box-shadow:none;break-inside:avoid}
+}
+.figchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.figchips .fig.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;min-height:44px;border-radius:999px;font:inherit;font-size:.9rem;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);cursor:zoom-in;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Trắc nghiệm Kiến trúc doanh nghiệp — Kế hoạch quản lý EA, lập kế hoạch vốn và quản lý dự án</h1>
+    <p class="sub">30 câu · Chương 9: Kế hoạch quản lý EA (câu 1–15) · Chương 10: lập kế hoạch vốn, CPIC, EVM, quản lý dự án (câu 16–30). Được dùng máy tính cầm tay. Chọn một phương án cho mỗi câu, bấm <b>Nộp bài</b> để chấm ngay (không cần mạng).</p>
+  </header>
+
+  <section class="card noprint" id="aiSetup">
+    <div class="eyebrowrow"><span class="pill"><span class="dot"></span>AI</span><span class="eyebrow">Thiết lập trước khi làm bài (tuỳ chọn)</span></div>
+    <h2>Trợ lý AI Gemini</h2>
+    <p class="note" style="margin:0">Nhập API key Gemini của riêng em để sau khi nộp bài có thể xem giải thích chi tiết và gợi ý ôn tập do AI soạn riêng cho em. Không bắt buộc — không có key vẫn chấm điểm, xem đáp án và lời giải bình thường.</p>
+    <details class="how" id="howKey" style="margin-top:12px">
+      <summary>Cách lấy API key Gemini miễn phí (3 bước)</summary>
+      <ol>
+        <li>Mở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> ở tab mới, đăng nhập bằng tài khoản Google (lần đầu vào thì đồng ý điều khoản).</li>
+        <li>Bấm <b>"Create API key"</b>, chọn hoặc tạo một dự án khi được hỏi.</li>
+        <li>Sao chép chuỗi khoá vừa tạo và dán vào ô bên dưới, rồi bấm <b>Lưu API key</b>.</li>
+      </ol>
+      <p class="note">Gói miễn phí giới hạn số lượt gọi mỗi phút/ngày; nếu báo hết lượt, đợi một lúc rồi thử lại. Không chia sẻ key, không dán key lên nhóm chat hay chụp màn hình có key. Lỡ lộ key thì vào lại trang trên để xoá key cũ và tạo key mới.</p>
+    </details>
+    <label class="cap-lab" for="model">Mô hình Gemini</label>
+    <select id="model">
+      <option value="gemini-flash-lite-latest">Gemini Flash-Lite — miễn phí, nhẹ &amp; nhanh nhất</option>
+      <option value="gemini-flash-latest">Gemini Flash — giải thích kỹ hơn, vẫn miễn phí</option>
+    </select>
+    <p class="note" style="margin:4px 0 0">Mặc định dùng bản miễn phí. Đổi mô hình có hiệu lực ngay, không cần bấm Lưu.</p>
+    <label class="cap-lab" for="apiKey">API key</label>
+    <div class="row">
+      <input type="password" id="apiKey" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Dán API key vào đây" style="flex:1 1 240px">
+      <button type="button" id="showKey" aria-pressed="false">Hiện</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="pri" id="saveKey">Lưu API key</button>
+      <span id="keyState" class="keystate wait" aria-live="polite"></span>
+    </div>
+    <div id="keyMsg"></div>
+    <p class="note" style="margin:12px 0 0"><b>Riêng tư:</b> khoá chỉ nằm trong bộ nhớ trình duyệt của phiên làm việc này — không ghi ra đĩa, không gửi cho giảng viên, chỉ được gửi thẳng tới Google khi em bấm nhờ AI. Trang không gửi họ tên hay mã SV. Vì nhiều học sinh có thể dùng chung một máy/điện thoại, khoá sẽ tự mất khi tải lại trang hoặc bấm “Làm lại”, để không lộ sang phiên của bạn tiếp theo.</p>
+  </section>
+
+  <section id="selftest" class="card hidden"></section>
+
+  <section class="card" id="infoCard">
+    <h2>Thông tin người làm</h2>
+    <div class="grid3">
+      <div><label class="f" for="hoTen">Họ và tên</label><input type="text" id="hoTen" autocomplete="name"></div>
+      <div><label class="f" for="maSV">Mã SV</label><input type="text" id="maSV" inputmode="text"></div>
+      <div><label class="f" for="lop">Lớp</label><input type="text" id="lop"></div>
+    </div>
+    <div class="seg hidden" id="modeSeg" role="radiogroup" aria-label="Chọn bộ câu hỏi"></div>
+  </section>
+
+  <div class="sticky noprint" id="stickyBar">
+    <div class="prog"><span class="t" id="progTxt">Đã làm 0</span><div class="tr"><div class="fi" id="progFill"></div></div>
+      <button class="pri" id="topSubmit" type="button">Nộp bài</button></div>
+  </div>
+
+  <section id="resultCard" class="card hidden" aria-live="polite"></section>
+
+  <section class="card noprint hidden" id="aiResult">
+    <h2>Trợ lý AI: giải thích lỗi và gợi ý ôn tập</h2>
+    <p class="note" id="aiKeyState" style="margin:0 0 10px"></p>
+    <button class="pri" type="button" id="askAI" style="width:100%">Nhờ AI giải thích lỗi và gợi ý luyện tập tuần tới</button>
+    <p class="note" id="aiHint"></p>
+    <div id="aiOut"></div>
+  </section>
+
+  <section class="card hidden" id="legendCard"></section>
+
+  <main id="qs"></main>
+
+  <div class="submitbox noprint" id="submitBox">
+    <button class="pri" id="submitBtn" type="button" style="width:100%">Nộp bài và chấm điểm</button>
+    <div id="submitWarn" class="warnmsg hidden"></div>
+  </div>
+
+
+  <footer>Trắc nghiệm KTDN Chương 9 và 10 (30 câu) · Phần chấm điểm chạy hoàn toàn trên máy, không cần mạng. Tiến độ làm bài được lưu tạm trên trình duyệt này.</footer>
+</div>
+
+<div id="lb" class="hidden" role="dialog" aria-modal="true" aria-label="Hình phóng to">
+  <div class="bar2"><span>Kéo để xem, chụm/giãn hai ngón để phóng to</span><button type="button" id="lbClose">Đóng ✕</button></div>
+  <div class="sc" id="lbSc"><img id="lbImg" alt=""></div>
+</div>
+
+<script>
+"use strict";
+/* ====== DỮ LIỆU (do build.py điền) ====== */
+const CFG = {"n": 30, "store": "ktdn_c9c10", "result_title": "KTDN Chương 9 và 10", "groups_label": "mảng kiến thức và mức nhận thức (ma trận đề)", "multi_group": true, "full_time": "40 phút", "pack_label": "", "pack_time": "", "legend_html": "", "small": [], "imgw": {}, "doc_key": "DBDBACBDBACADDADBACCBDAACDCCBB", "dist": "7,8,7,8", "pack_key": "", "cov": null, "instant_default": false, "sys": "Bạn là trợ giảng học phần Kiến trúc doanh nghiệp (Enterprise Architecture, EA) bậc đại học tại Việt Nam, Chương 9 (phát triển Kế hoạch quản lý EA) và Chương 10 (lập kế hoạch vốn và quản lý dự án), theo giáo trình EA3 của Bernard.\nLuôn trả lời bằng tiếng Việt có dấu, giọng thân thiện, ngắn gọn, đúng thuật ngữ của lớp (Kế hoạch quản lý EA, quản trị EA, đường cơ sở, thước đo kết quả/đầu ra, TSRM, EACR, kế hoạch trình tự, CPIC, EVM, PMP, CPB, CPWG, EAWG, ESC). Bám sát đáp án và lời giải của giảng viên được cung cấp; không bao giờ mâu thuẫn với đáp án đó. Khi tính EVM, trình bày công thức và từng phép tính.\n\nKiến thức chuẩn (dùng làm \"quy tắc\" khi giải thích):\n- Kế hoạch quản lý EA là \"tài liệu sống\": cập nhật định kỳ (ví dụ hằng năm), có kiểm soát phiên bản, lưu trong kho EA trực tuyến; phần kế hoạch trình tự điều phối thứ tự, mốc, phụ thuộc giữa nhiều dự án song song. Phần 2 tóm tắt hiện tại (gồm thành phần AI đang chạy), Phần 3 tóm tắt tương lai và thay đổi dự kiến; PMP là tài liệu cấp dự án.\n- Quản trị EA mô tả chính sách, cách và thời điểm ra quyết định (đề xuất đầu tư, đánh giá dự án, phê duyệt tài liệu, thông qua/miễn trừ tiêu chuẩn), thường gồm đoạn mô tả và sơ đồ. Nguyên tắc \"CNTT là phương tiện\": mỗi khoản đầu tư công nghệ gắn với nhu cầu nghiệp vụ đo được. Vai trò: nhà tài trợ (lãnh đạo cao nhất, cấp nguồn lực), kiến trúc sư trưởng (quản lý chương trình), giám đốc LOB (tham gia quyết định, nêu yêu cầu CNTT cho dòng nghiệp vụ), chuyên gia công cụ (bảo trì phần mềm, kho EA).\n- Ngân sách: ước tính ban đầu là đường cơ sở; phạm vi đổi thì điều chỉnh đường cơ sở. Thước đo kết quả = tiến độ tới trạng thái tốt hơn (định lượng và định tính); thước đo đầu ra = số liệu hoạt động (định lượng) dùng để chứng minh kết quả.\n- Bảo mật trong Kế hoạch quản lý EA chỉ ở mức cao; chi tiết nằm trong Kế hoạch bảo mật CNTT riêng. TSRM ghi tiêu chuẩn kỹ thuật và có thể kèm nhà cung cấp/sản phẩm ưu tiên, là nền của quản lý cấu hình. Giả định lập kế hoạch nêu năng lực, nguồn lực mới cần có; giả định của kịch bản được chọn là kim chỉ nam. Cập nhật quan điểm từ trên xuống: mục tiêu → dịch vụ → luồng thông tin → hệ thống → hạ tầng; kế hoạch trình tự xử lý phụ thuộc (làm phần phụ thuộc trước). Mọi thay đổi đi qua EACR; miễn trừ tiêu chuẩn theo quy trình thành văn và có thời hạn.\n- Lập kế hoạch vốn: nguồn lực có hạn, khoảng trống hiệu suất luôn có, nên phải chọn và làm đúng. CPIC 4 giai đoạn: Lập kế hoạch (PMP hoàn chỉnh, có phân tích chi phí – lợi ích) → Lựa chọn (xét giá trị, liên kết, hồ sơ đầu tư, kỹ thuật, bảo mật, rủi ro, lợi nhuận; thường xét theo nhóm khớp chu kỳ ngân sách) → Kiểm soát (chi phí, tiến độ, mốc hiệu suất, rủi ro so với đường cơ sở) → Đánh giá (PIR cho dự án xong; đánh giá định kỳ hệ thống đang vận hành).\n- EVM (ký hiệu PMI): PV giá trị kế hoạch, EV giá trị thu được, AC chi phí thực tế; CV = EV − AC (âm = vượt chi), SV = EV − PV (âm = chậm tiến độ). Lệch càng lâu càng khó trở lại đường cơ sở nên phải phát hiện sớm.\n- Quản trị đầu tư: CFO chỉ đạo CPIC, CIO là đối tác tích hợp với quản lý EA; CPB quyết định danh mục, xét lại mỗi khoản ở mốc quan trọng hoặc ít nhất hằng năm; CPWG giúp PM chuẩn bị PMP, hồ sơ đầu tư, phân tích chi phí – lợi ích; EAWG phân tích kỹ thuật, kiến trúc (không quyết định); ESC định hướng chính sách cấp cao nhất.\n- Dự án là nỗ lực tạm thời tạo kết quả duy nhất; chương trình là nỗ lực liên tục (vận hành, duy trì). Liên kết kiến trúc: tích hợp với thành phần EA khác, tuân thủ tiêu chuẩn dữ liệu, không trùng lặp (thảo luận với EAWG). Chọn phương án theo 7 tiêu chí: liên kết chiến lược, liên kết kiến trúc, ROI, giải pháp bảo mật, mức rủi ro, TCO, nguồn lực sẵn có. Đầu tư AI vẫn đi đủ 4 giai đoạn CPIC và qua CPB; ở Lựa chọn nên duyệt thử nghiệm có tiêu chí dừng, tính đủ chi phí vận hành, giám sát mô hình vào TCO.", "ai_vi_du": "một ví dụ MỚI ngoài bối cảnh câu hỏi (bệnh viện, trường học, chuỗi bán lẻ, cơ quan nhà nước…), 2-3 câu, chỉ ra cụ thể khái niệm đúng áp dụng thế nào (nếu là EVM thì cho số liệu và tính CV, SV), kèm 1 câu giải thích", "ai_bai_tu_luyen": "một câu hỏi tình huống ngắn tự soạn về đúng khái niệm em còn nhầm (ví dụ xếp việc vào giai đoạn CPIC, tính CV và SV, chọn ban/nhóm chịu trách nhiệm), kèm đáp án ngắn ở cuối", "ai_advanced": "tự lập cho một dự án quen thuộc: mục lục Kế hoạch quản lý EA rút gọn, đi dự án qua 4 giai đoạn CPIC, bảng EVM 3 kỳ có tính CV và SV, và chấm phương án theo 7 tiêu chí lựa chọn"};
+const Q = [{"n": 1, "t": "Vì sao Kế hoạch quản lý EA được gọi là \"tài liệu sống\"?", "f": null, "o": ["Chỉ có hiệu lực trong năm tài chính đầu tiên của chương trình EA", "Mọi nhân viên được tự do sửa trực tiếp vào tài liệu bất cứ lúc nào", "Được soạn một lần khi khởi động chương trình EA rồi lưu làm hồ sơ gốc", "Được cập nhật định kỳ và có kiểm soát phiên bản rõ ràng"], "gs": ["M1", "L1"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 2, "t": "Một ngân hàng cùng lúc thay hệ thống lõi (core banking), làm lại ứng dụng di động và triển khai xác thực sinh trắc học; cả ba dự án đều dùng dữ liệu khách hàng. Tài liệu nào giúp điều phối thứ tự và phụ thuộc giữa ba dự án?", "f": null, "o": ["Từ điển dữ liệu của hệ thống core banking mới triển khai", "Kế hoạch quản lý EA, đặc biệt là phần kế hoạch trình tự", "Sơ đồ mạng tổng thể của trung tâm dữ liệu ngân hàng", "Ma trận CRUD của ứng dụng di động phiên bản mới"], "gs": ["M1", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 3, "t": "Phần \"Quản trị\" trong Kế hoạch quản lý EA trả lời câu hỏi chính nào?", "f": null, "o": ["Mỗi thực thể dữ liệu có những thuộc tính và khóa chính nào", "Hệ thống nào sẽ được mua và do nhà cung cấp nào cung cấp", "Mạng nội bộ dùng những thiết bị và giao thức truyền dẫn nào", "Ai ra quyết định về các vấn đề EA, theo cách nào và vào lúc nào"], "gs": ["M2", "L1"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 4, "t": "Phòng Marketing của một chuỗi bán lẻ xin mua công cụ AI tạo nội dung vì \"đối thủ đã dùng\", chưa nêu nhu cầu cụ thể. Áp dụng nguyên tắc EA \"CNTT là phương tiện, không phải mục đích\", hội đồng EA nên làm gì?", "f": null, "o": ["Duyệt ngay vì công cụ AI tạo nội dung đang là xu hướng của ngành bán lẻ", "Yêu cầu chỉ rõ khoảng trống hiệu suất cần thu hẹp và cách đo trước khi xét", "Từ chối hẳn vì nguyên tắc này không cho phép mua thêm công cụ AI mới", "Chuyển cho phòng CNTT tự quyết việc mua mà không cần hội đồng EA xét"], "gs": ["M2", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 5, "t": "Trưởng phòng Kinh doanh của DMC (công ty sản xuất trong tình huống Bài 7–8) muốn nêu yêu cầu CNTT cho mảng bán hàng và tham gia quyết định của chương trình EA. Theo ma trận vai trò – trách nhiệm, người này đóng vai trò nào?", "f": null, "o": ["Giám đốc dòng nghiệp vụ (LOB)", "Nhà tài trợ cấp cao của chương trình EA", "Chuyên gia công cụ và kho EA", "Kiến trúc sư trưởng của chương trình EA"], "gs": ["M2", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 6, "t": "Sang năm thứ hai, chương trình EA của một tổng công ty mở rộng phạm vi sang các công ty con. Đường cơ sở ngân sách chương trình EA nên được xử lý thế nào?", "f": null, "o": ["Lập lại toàn bộ Kế hoạch quản lý EA từ đầu riêng cho các công ty con", "Bỏ hẳn đường cơ sở vì phạm vi đã đổi, chỉ theo dõi số chi thực tế", "Điều chỉnh đường cơ sở tương ứng với phạm vi mới rồi tiếp tục theo dõi", "Giữ nguyên đường cơ sở cũ để so sánh với mức chi thực tế mới phát sinh"], "gs": ["M3", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 7, "t": "Phát biểu nào đúng về thước đo kết quả và thước đo đầu ra của chương trình EA?", "f": null, "o": ["Đầu ra quan trọng với lãnh đạo hơn kết quả vì dễ đo lường hơn", "Đầu ra cung cấp số liệu hoạt động để chứng minh việc đạt kết quả", "Kết quả luôn mang tính định tính, còn đầu ra luôn mang tính định lượng", "Hai loại đo cùng một thứ nên doanh nghiệp chỉ cần chọn một loại"], "gs": ["M3", "L1"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 8, "t": "Một bệnh viện đặt thước đo kết quả: \"Giảm 20% thời gian chờ khám trong 1 năm nhờ trợ lý AI đặt lịch\". Thước đo đầu ra nào hỗ trợ trực tiếp cho việc chứng minh kết quả này?", "f": null, "o": ["Mức độ ủng hộ chung của ban giám đốc đối với chiến lược số hóa", "Số bài báo viết về trợ lý AI của bệnh viện trong năm", "Ngân sách tối đa bệnh viện dự kiến chi cho các dự án AI", "Thời gian chờ trung bình mỗi lượt khám năm trước và năm nay"], "gs": ["M3", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 9, "t": "Vì sao chi tiết về các lỗ hổng bảo mật không nên đưa vào Kế hoạch quản lý EA?", "f": null, "o": ["Bảo mật chỉ thuộc cấp Mạng và Hạ tầng, không liên quan đến các cấp khác", "Tài liệu có nhiều người đọc; chi tiết lỗ hổng thuộc kế hoạch bảo mật riêng", "Kế hoạch quản lý EA chỉ dành riêng cho kiến trúc sư trưởng đọc", "Lỗ hổng thay đổi quá nhanh nên không cần ghi lại trong bất kỳ tài liệu nào"], "gs": ["M4", "L1"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 10, "t": "Một ngân hàng quy định mọi ứng dụng thanh toán mới phải theo chuẩn mã QR chung và chuẩn API mở đã chọn, kèm danh sách nhà cung cấp, sản phẩm được ưu tiên. Danh sách này thuộc thành phần nào của Kế hoạch quản lý EA?", "f": null, "o": ["Mô hình tham chiếu tiêu chuẩn kỹ thuật (TSRM)", "Kế hoạch trình tự triển khai các thành phần EA mới", "Bảng chú giải thuật ngữ và từ viết tắt", "Ma trận vai trò và trách nhiệm của chương trình EA"], "gs": ["M4", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 11, "t": "Một công ty tài chính đang vận hành 5 mô hình AI chấm điểm tín dụng và 2 AI Agent chăm sóc khách hàng. Danh mục các mô hình này (người phụ trách, dữ liệu huấn luyện, mục đích sử dụng) nên đặt ở phần nào của Kế hoạch quản lý EA?", "f": null, "o": ["Phụ lục của kế hoạch quản lý dự án (PMP)", "Phần 4 – Thuật ngữ và tài liệu tham khảo", "Phần 2 – Tóm tắt kiến trúc hiện tại", "Phần 3 – Tóm tắt kiến trúc tương lai"], "gs": ["M4", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 12, "t": "Trong Phần 3 của Kế hoạch quản lý EA, các giả định lập kế hoạch của kịch bản được chọn có vai trò gì?", "f": null, "o": ["Định hướng các thay đổi EA: cần thêm năng lực và nguồn lực mới nào", "Xác định nhà cung cấp nào sẽ thắng thầu các dự án CNTT sắp tới", "Liệt kê sự cố của hệ thống hiện tại để rút kinh nghiệm vận hành", "Thay thế kế hoạch chiến lược của doanh nghiệp trong năm kế tiếp"], "gs": ["M5", "L1"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 13, "t": "Một doanh nghiệp mua hệ thống CRM trước, sau đó mới đi tìm quy trình để đưa vào; nhân viên bán hàng vẫn quản lý khách bằng sổ tay và Zalo. Khi cập nhật quan điểm tương lai, doanh nghiệp đã bỏ qua nguyên tắc nào?", "f": null, "o": ["Thay đổi ở cấp Hạ tầng phải được duyệt xong trước mọi thay đổi ở cấp Mục tiêu", "Quan điểm tương lai chỉ được lập sau khi doanh nghiệp đã mua xong toàn bộ hệ thống mới", "Ngân sách chương trình EA phải tính theo tổng chi phí sở hữu trong 5 năm", "Cập nhật từ trên xuống: mục tiêu, dịch vụ, dữ liệu trước rồi mới đến hệ thống"], "gs": ["M5", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 14, "t": "DMC (tình huống Bài 7–8) dự kiến ba việc: (1) thay gói kế toán chi phí riêng bằng gói mới chỉ nhận dữ liệu bán hàng qua lớp API; (2) dựng lớp kết nối API dùng chung; (3) nối hệ thống bán hàng SITS vào lớp API. Thứ tự hợp lý trong kế hoạch trình tự là:", "f": null, "o": ["(3) → (1) → (2)", "(1) → (2) → (3)", "(1) → (3) → (2)", "(2) → (3) → (1)"], "gs": ["M5", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 15, "t": "Một phòng ban muốn dùng ngay một công cụ SaaS chưa hỗ trợ đăng nhập tập trung, trái với tiêu chuẩn trong TSRM. Theo quản lý cấu hình EA, cách xử lý phù hợp là:", "f": null, "o": ["Nộp EACR; nếu được miễn trừ thì có thời hạn, hết hạn phải tuân thủ", "Cho dùng vô thời hạn vì đây là nhu cầu cấp thiết của phòng ban đề xuất", "Sửa tiêu chuẩn trong TSRM để công cụ này trở thành hợp lệ ngay lập tức", "Tự cài đặt trước, báo kiến trúc sư trưởng khi công cụ đã chạy ổn định"], "gs": ["M5", "L2"], "part": "Phần A – Chương 9: Phát triển Kế hoạch quản lý EA (câu 1–15)", "type": "mc"}, {"n": 16, "t": "Theo Chương 10, vì sao EA cần quy trình lập kế hoạch vốn?", "f": null, "o": ["Để thay thế hoàn toàn quy trình quản lý dự án của doanh nghiệp", "Để phòng CNTT tự quyết ngân sách mà không cần lãnh đạo duyệt", "Vì mọi thành phần EA mới đều phải mua bằng vốn vay ngân hàng", "Để dồn nguồn lực có hạn vào đúng các khoảng trống hiệu suất"], "gs": ["M6", "L1"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 17, "t": "Đầu năm, phòng CNTT của một doanh nghiệp nhận 15 đề xuất đầu tư nhưng ngân sách chỉ đủ cho khoảng 5. Theo CPIC, cách chọn phù hợp nhất là:", "f": null, "o": ["Chọn 5 đề xuất do các phòng ban gửi sớm nhất trong năm tài chính", "Xét theo đợt, dựa trên PMP và hồ sơ đầu tư theo cùng một bộ tiêu chí", "Chia đều ngân sách cho cả 15 đề xuất để phòng ban nào cũng có phần", "Ưu tiên các đề xuất dùng công nghệ mới nhất đang có trên thị trường"], "gs": ["M6", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 18, "t": "Dự án hóa đơn điện tử của một chuỗi bán lẻ đang ở tháng thứ 3; CPB họp xem chi phí, tiến độ và rủi ro so với đường cơ sở. Đây là giai đoạn nào của CPIC?", "f": null, "o": ["Kiểm soát", "Lựa chọn", "Đánh giá", "Lập kế hoạch"], "gs": ["M6", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 19, "t": "Ngân hàng vận hành chatbot AI được 6 tháng. Nhóm dự án họp xem điều gì làm tốt, điều gì chưa, ghi bài học vào kho EA và xét chatbot còn đáng duy trì không. Hoạt động này là:", "f": null, "o": ["Quyết định tài trợ cho khoản đầu tư", "Phân tích các phương án thay thế", "Đánh giá sau triển khai (PIR)", "Quản lý giá trị thu được (EVM)"], "gs": ["M6", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 20, "t": "Vì sao phân tích chi phí – lợi ích cần hoàn tất ở giai đoạn Lập kế hoạch, trước giai đoạn Lựa chọn của CPIC?", "f": null, "o": ["Vì giai đoạn Lựa chọn chỉ xét các yếu tố kỹ thuật, hoàn toàn không xem xét chi phí", "Vì phân tích chi phí – lợi ích chỉ dùng làm tư liệu cho báo cáo PIR sau này", "Vì ban lãnh đạo dựa trên PMP đủ thông tin để quyết định có tài trợ hay không", "Vì sau khi được chọn, dự án không còn được phép thay đổi chi phí dự kiến"], "gs": ["M6", "L1"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 21, "t": "Tại tháng thứ 4, dự án CRM có PV = 600 triệu, EV = 480 triệu, AC = 540 triệu đồng. Chênh lệch chi phí CV = EV − AC và chênh lệch tiến độ SV = EV − PV lần lượt là:", "f": null, "o": ["−120 triệu và −60 triệu", "−60 triệu và −120 triệu", "−60 triệu và +60 triệu", "+60 triệu và +120 triệu"], "gs": ["M7", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 22, "t": "Theo EVM, vì sao cần phát hiện chênh lệch so với đường cơ sở sớm, trong khoảng một phần ba đầu lịch trình?", "f": null, "o": ["Vì CPB chỉ họp xét dự án một lần vào đầu mỗi dự án", "Vì sau giai đoạn đó dự án không còn được phép đổi ngân sách", "Vì EVM chỉ tính được số liệu trong một phần ba đầu dự án", "Vì dự án lệch càng lâu thì càng khó quay về đường cơ sở"], "gs": ["M7", "L1"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 23, "t": "Dự án AI chấm điểm tín dụng báo cáo: PV = 300 triệu, EV = 300 triệu, AC = 360 triệu đồng. (CV = EV − AC; SV = EV − PV.) Nhận định nào đúng?", "f": null, "o": ["Đúng tiến độ nhưng vượt chi 60 triệu", "Chậm tiến độ 60 triệu nhưng chưa vượt chi", "Đúng tiến độ và tiết kiệm được 60 triệu", "Vừa chậm tiến độ vừa vượt chi 60 triệu"], "gs": ["M7", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 24, "t": "Vì sao giáo trình khuyên CFO chỉ đạo CPIC nhưng CIO phải là đối tác trong quá trình này?", "f": null, "o": ["CPIC là quyết định tài chính nhưng phải gắn với quản lý EA và công nghệ", "CPB chỉ xét các dự án tài chính, không xét các dự án công nghệ thông tin", "CFO chịu trách nhiệm chọn khung EA và tiêu chuẩn kỹ thuật của doanh nghiệp", "CIO không có quyền tham gia quyết định ngân sách trong doanh nghiệp"], "gs": ["M8", "L1"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 25, "t": "Ở DMC (tình huống Bài 7–8), nhóm nào nên thực hiện phân tích chi phí – lợi ích cho đề xuất tích hợp hệ thống bán hàng SITS với kế toán chi phí trước khi trình Ban Kế hoạch vốn?", "f": null, "o": ["Nhóm công tác Kiến trúc doanh nghiệp (EAWG)", "Người dùng cuối của phòng bán hàng", "Nhóm công tác Kế hoạch vốn (CPWG)", "Ban chỉ đạo điều hành (ESC)"], "gs": ["M8", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 26, "t": "Một khoản đầu tư hệ thống quản lý kho được tài trợ từ 2 năm trước và đang vận hành. Theo Chương 10, Ban Kế hoạch vốn cần làm gì với khoản này?", "f": null, "o": ["Chỉ xét lại khi nhà cung cấp phần mềm thông báo ngừng hỗ trợ", "Không cần xét lại nữa vì khoản đầu tư này đã được duyệt từ trước", "Giao cho EAWG tự quyết định tiếp tục hay dừng khoản đầu tư này", "Xét lại ở mốc quan trọng hoặc ít nhất mỗi năm một lần"], "gs": ["M8", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 27, "t": "Hoạt động nào sau đây là một chương trình, không phải một dự án?", "f": null, "o": ["Triển khai hóa đơn điện tử cho toàn chuỗi cửa hàng trong 6 tháng", "Xây dựng ứng dụng đặt hàng trực tuyến để ra mắt dịp Tết", "Vận hành và duy trì liên tục hệ thống hóa đơn điện tử đang dùng", "Chuyển dữ liệu kế toán sang hệ thống ERP mới trong quý 3"], "gs": ["M9", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 28, "t": "Ngân hàng xây ứng dụng cho vay tiêu dùng trực tuyến; nhóm dự án định tạo bảng khách hàng riêng thay vì dùng nguồn dữ liệu khách hàng chuẩn của ngân hàng. Phần nào của PMP lẽ ra phải phát hiện vấn đề này?", "f": null, "o": ["Kiểm soát dự án: chi phí, lịch trình theo Gantt và PERT", "Tóm tắt điều hành: mục đích, lịch trình và tổng chi phí", "Liên kết kiến trúc: tích hợp và tiêu chuẩn, xét cùng EAWG", "Tổ chức dự án: vai trò, kiểm thử và kế hoạch đào tạo"], "gs": ["M9", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 29, "t": "So sánh hai phương án tự vận hành và thuê ngoài bộ phận hỗ trợ CNTT: thuê ngoài có TCO thấp hơn nhưng rủi ro bảo mật cao hơn. Theo phần hồ sơ đầu tư (business case) trong PMP, nên chọn thế nào?", "f": null, "o": ["Chọn phương án mà nhà cung cấp đưa ra mức giá chào thầu thấp nhất trên thị trường", "Cân nhắc đủ 7 tiêu chí, không chỉ riêng TCO hay rủi ro bảo mật", "Chọn thuê ngoài vì tổng chi phí sở hữu là tiêu chí duy nhất cần phải xét", "Chọn tự vận hành vì mọi rủi ro bảo mật đều không thể chấp nhận được"], "gs": ["M9", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}, {"n": 30, "t": "Ngân hàng muốn triển khai ngay chatbot AI tư vấn tài chính cho toàn bộ khách hàng. Áp dụng CPIC cho đầu tư AI, cách làm phù hợp ở giai đoạn Lựa chọn là:", "f": null, "o": ["Duyệt triển khai toàn bộ ngay vì đầu tư AI không cần đi đủ bốn giai đoạn", "Duyệt thử nghiệm nhỏ có tiêu chí dừng, tính đủ chi phí giám sát vào TCO", "Duyệt toàn bộ nếu nhà cung cấp cam kết độ chính xác mô hình trên 95%", "Chỉ tính chi phí bản quyền phần mềm vì chi phí vận hành AI không đáng kể"], "gs": ["M9", "L2"], "part": "Phần B – Chương 10: Lập kế hoạch vốn và quản lý dự án (câu 16–30)", "type": "mc"}];
+const GROUPS = [{"id": "M1", "name": "Ch9 · Khái niệm, vai trò Kế hoạch quản lý EA", "ref": "Ch9 · Khái niệm, vai trò Kế hoạch quản lý EA — câu 1, 2"}, {"id": "M2", "name": "Ch9 · Quản trị, nguyên tắc, vai trò", "ref": "Ch9 · Quản trị, nguyên tắc, vai trò — câu 3, 4, 5"}, {"id": "M3", "name": "Ch9 · Ngân sách, thước đo", "ref": "Ch9 · Ngân sách, thước đo — câu 6, 7, 8"}, {"id": "M4", "name": "Ch9 · Tóm tắt hiện tại: bảo mật, TSRM, AI", "ref": "Ch9 · Tóm tắt hiện tại: bảo mật, TSRM, AI — câu 9, 10, 11"}, {"id": "M5", "name": "Ch9 · Tóm tắt tương lai: giả định, cập nhật, trình tự, EACR", "ref": "Ch9 · Tóm tắt tương lai: giả định, cập nhật, trình tự, EACR — câu 12, 13, 14, 15"}, {"id": "M6", "name": "Ch10 · Kế hoạch vốn, chu trình CPIC", "ref": "Ch10 · Kế hoạch vốn, chu trình CPIC — câu 16, 17, 18, 19, 20"}, {"id": "M7", "name": "Ch10 · Kiểm soát bằng EVM", "ref": "Ch10 · Kiểm soát bằng EVM — câu 21, 22, 23"}, {"id": "M8", "name": "Ch10 · Quản trị đầu tư (CFO, CIO, CPB, CPWG)", "ref": "Ch10 · Quản trị đầu tư (CFO, CIO, CPB, CPWG) — câu 24, 25, 26"}, {"id": "M9", "name": "Ch10 · Dự án – chương trình, PMP, đầu tư AI", "ref": "Ch10 · Dự án – chương trình, PMP, đầu tư AI — câu 27, 28, 29, 30"}, {"id": "L1", "name": "Mức Hiểu", "ref": "Mức nhận thức Hiểu — câu 1, 3, 7, 9, 12, 16, 20, 22, 24"}, {"id": "L2", "name": "Mức Vận dụng", "ref": "Mức nhận thức Vận dụng — câu 2, 4, 5, 6, 8, 10, 11, 13, 14, 15, 17, 18, 19, 21, 23, 25, 26, 27, 28, 29, 30"}];
+const PACK12 = [];
+const PACK12_RULE = {"min": 0, "need": []};
+const IMG = {};
+/* Đáp án được mã hoá base64 để học sinh không vô tình đọc thấy khi mở mã nguồn.
+   Đây KHÔNG phải bảo mật: người cố ý vẫn giải mã được. */
+const KEY = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyIxIjogeyJrIjogIkQiLCAiZSI6ICJL4bq/IGhv4bqhY2ggcXXhuqNuIGzDvSBFQSDEkcaw4bujYyBj4bqtcCBuaOG6rXQgxJHhu4tuaCBr4buzICh2w60gZOG7pSBo4bqxbmcgbsSDbSksIGPDsyBraeG7g20gc2/DoXQgcGhpw6puIGLhuqNuIHLDtSByw6BuZyBjaG8gY8OhYyB0aGF5IMSR4buVaSBnaeG7r2EgcXVhbiDEkWnhu4NtIGhp4buHbiB04bqhaSB2w6AgdMawxqFuZyBsYWksIGzGsHUgdHJvbmcga2hvIEVBIHRy4buxYyB0dXnhur9uLiBU4buxIGRvIHPhu61hIGtow7RuZyBraeG7g20gc2/DoXQgbMOgIHRyw6FpIHbhu5tpIGtp4buDbSBzb8OhdCBwaGnDqm4gYuG6o24uIiwgIm9uIjogIkNoxrDGoW5nIDkgwrcgS2jDoWkgbmnhu4dtLCB2YWkgdHLDsiBL4bq/IGhv4bqhY2ggcXXhuqNuIGzDvSBFQSDCtyBt4bupYyBIaeG7g3UifSwgIjIiOiB7ImsiOiAiQiIsICJlIjogIkRvYW5oIG5naGnhu4dwIHbhu6thIHbDoCBs4bubbiBjaOG6oXkgbmhp4buBdSBk4buxIMOhbiBzb25nIHNvbmc7IEvhur8gaG/huqFjaCBxdeG6o24gbMO9IEVBIChwaOG6p24ga+G6vyBob+G6oWNoIHRyw6xuaCB04buxKSDEkWnhu4F1IHBo4buRaSB0aOG7qSB04buxLCBt4buRYyB2w6AgcGjhu6UgdGh14buZYy4gQ8OhYyDEkeG7kyB04bqhbyB0w6FjIGPDsm4gbOG6oWkgY2jhu4kgbcO0IHThuqMgbeG7mXQgaOG7hyB0aOG7kW5nIGhheSBt4buZdCBj4bqlcC4iLCAib24iOiAiQ2jGsMahbmcgOSDCtyBLaMOhaSBuaeG7h20sIHZhaSB0csOyIEvhur8gaG/huqFjaCBxdeG6o24gbMO9IEVBIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiMyI6IHsiayI6ICJEIiwgImUiOiAiUXXhuqNuIHRy4buLIEVBIG3DtCB04bqjIGNow61uaCBzw6FjaCB2w6AgY8OhY2gsIHRo4budaSDEkWnhu4NtIHJhIHF1eeG6v3QgxJHhu4tuaCB24buBIMSR4buBIHh14bqldCDEkeG6p3UgdMawIENOVFQsIMSRw6FuaCBnacOhIGThu7Egw6FuLCBwaMOqIGR1eeG7h3QgdMOgaSBsaeG7h3UsIHRow7RuZyBxdWEgaG/hurdjIG1p4buFbiB0cuG7qyB0acOqdSBjaHXhuqluOyB0aMaw4budbmcgZ+G7k20gbeG7mXQgxJFv4bqhbiBtw7QgdOG6oyBrw6htIHPGoSDEkeG7ky4iLCAib24iOiAiQ2jGsMahbmcgOSDCtyBRdeG6o24gdHLhu4ssIG5ndXnDqm4gdOG6r2MsIHZhaSB0csOyIMK3IG3hu6ljIEhp4buDdSJ9LCAiNCI6IHsiayI6ICJCIiwgImUiOiAiTmd1ecOqbiB04bqvYyBcIkNOVFQgbMOgIHBoxrDGoW5nIHRp4buHblwiIMSRw7JpIGjhu49pIG3hu5dpIGtob+G6o24gxJHhuqd1IHTGsCBjw7RuZyBuZ2jhu4cgZ+G6r24gduG7m2kgbeG7mXQgbmh1IGPhuqd1IG5naGnhu4dwIHbhu6UgY8OzIHRo4buDIMSRby4gTmd1ecOqbiB04bqvYyBraMO0bmcgY+G6pW0gbXVhIEFJLCBjxaluZyBraMO0bmcgY2hvIHBow6lwIG11YSBjaOG7iSB2w6wgeHUgaMaw4bubbmcuIiwgIm9uIjogIkNoxrDGoW5nIDkgwrcgUXXhuqNuIHRy4buLLCBuZ3V5w6puIHThuq9jLCB2YWkgdHLDsiDCtyBt4bupYyBW4bqtbiBk4bulbmcifSwgIjUiOiB7ImsiOiAiQSIsICJlIjogIkdpw6FtIMSR4buRYyBMT0IgdGhhbSBnaWEgcmEgcXV54bq/dCDEkeG7i25oIEVBIHbDoCB0aMO6YyDEkeG6qXkgeMOhYyDEkeG7i25oIHnDqnUgY+G6p3UgQ05UVCBjaG8gZMOybmcgbmdoaeG7h3AgduG7pSBj4bunYSBtw6xuaC4gS2nhur9uIHRyw7pjIHPGsCB0csaw4bufbmcgcXXhuqNuIGzDvSBjaMawxqFuZyB0csOsbmg7IG5ow6AgdMOgaSB0cuG7oyBsw6AgbMOjbmggxJHhuqFvIGPhuqVwIGNhbyBuaOG6pXQgY+G6pXAgbmd14buTbiBs4buxYzsgY2h1ecOqbiBnaWEgY8O0bmcgY+G7pSBi4bqjbyB0csOsIHBo4bqnbiBt4buBbSwga2hvIEVBLiIsICJvbiI6ICJDaMawxqFuZyA5IMK3IFF14bqjbiB0cuG7iywgbmd1ecOqbiB04bqvYywgdmFpIHRyw7IgwrcgbeG7qWMgVuG6rW4gZOG7pW5nIn0sICI2IjogeyJrIjogIkMiLCAiZSI6ICLGr+G7m2MgdMOtbmggYmFuIMSR4bqndSBsw6AgxJHGsOG7nW5nIGPGoSBz4bufIHTDoGkgdHLhu6M7IGNoaSB0acOqdSDEkcaw4bujYyB0aGVvIGTDtWkgc28gduG7m2kgbsOzLiBLaGkgcGjhuqFtIHZpIGNoxrDGoW5nIHRyw6xuaCB0aGF5IMSR4buVaSwgxJHGsOG7nW5nIGPGoSBz4bufIGPFqW5nIHBo4bqjaSDEkWnhu4F1IGNo4buJbmggdMawxqFuZyDhu6luZywgbuG6v3Uga2jDtG5nIHBow6lwIHNvIHPDoW5oIG3huqV0IMO9IG5naMSpYS4iLCAib24iOiAiQ2jGsMahbmcgOSDCtyBOZ8OibiBzw6FjaCwgdGjGsOG7m2MgxJFvIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiNyI6IHsiayI6ICJCIiwgImUiOiAiVGjGsOG7m2MgxJFvIGvhur90IHF14bqjIGNobyBiaeG6v3QgdGnhur9uIMSR4buZIMSR4bq/biB0cuG6oW5nIHRow6FpIG3hu5tpIHThu5F0IGjGoW4gKHRoxrDhu51uZyBjw7MgY+G6oyDEkeG7i25oIGzGsOG7o25nIHbDoCDEkeG7i25oIHTDrW5oKTsgdGjGsOG7m2MgxJFvIMSR4bqndSByYSBsw6AgZOG7ryBsaeG7h3UgduG7gSBob+G6oXQgxJHhu5luZywgc+G7sSB2aeG7h2MgKHRoxrDhu51uZyDEkeG7i25oIGzGsOG7o25nKSwgZMO5bmcgxJHhu4MgY2jhu6luZyBtaW5oIGvhur90IHF14bqjLiBQaMawxqFuZyDDoW4gQyBzYWkgdsOsIGNo4buvIFwibHXDtG5cIi4gS+G6v3QgcXXhuqMgbeG7m2kgbMOgIMSRaeG7gXUgcXVhbiB0cuG7jW5nIG5o4bqldC4iLCAib24iOiAiQ2jGsMahbmcgOSDCtyBOZ8OibiBzw6FjaCwgdGjGsOG7m2MgxJFvIMK3IG3hu6ljIEhp4buDdSJ9LCAiOCI6IHsiayI6ICJEIiwgImUiOiAiR2nhu5FuZyB2w60gZOG7pSBnacOhbyB0csOsbmggKGNoaSBwaMOtIHRydW5nIGLDrG5oIG7Eg20gdHLGsOG7m2MgdsOgIG7Eg20gbmF5KSwgxJHhuqd1IHJhIGzDoCBz4buRIGxp4buHdSDEkW8gxJHGsOG7o2MgY2hvIHBow6lwIHTDrW5oIG3hu6ljIGdp4bqjbSAyMCUuIEPDoWMgcGjGsMahbmcgw6FuIGtow6FjIGtow7RuZyDEkW8gxJHGsOG7o2Mgc+G7sSB0aGF5IMSR4buVaSB0aOG7nWkgZ2lhbiBjaOG7nS4iLCAib24iOiAiQ2jGsMahbmcgOSDCtyBOZ8OibiBzw6FjaCwgdGjGsOG7m2MgxJFvIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiOSI6IHsiayI6ICJCIiwgImUiOiAiS+G6vyBob+G6oWNoIHF14bqjbiBsw70gRUEgY2jhu4kgbcO0IHThuqMgYuG6o28gbeG6rXQg4bufIG3hu6ljIGNhbywgeHV5w6puIHN14buRdCBt4buNaSBj4bqlcC4gVGjDtG5nIHRpbiBj4bulIHRo4buDIGPDsyB0aOG7gyBsw6BtIGzhu5kgbOG7lyBo4buVbmcgbsOqbiBwaOG6o2kgbuG6sW0gdHJvbmcgS+G6vyBob+G6oWNoIGLhuqNvIG3huq10IENOVFQgcmnDqm5nLCBjaOG7iSBuZ8aw4budaSDEkcaw4bujYyBwaMOpcCBt4bubaSB0cnV5IGPhuq1wLiIsICJvbiI6ICJDaMawxqFuZyA5IMK3IFTDs20gdOG6r3QgaGnhu4duIHThuqFpOiBi4bqjbyBt4bqtdCwgVFNSTSwgQUkgwrcgbeG7qWMgSGnhu4N1In0sICIxMCI6IHsiayI6ICJBIiwgImUiOiAiVFNSTSBnaGkgY8OhYyB0acOqdSBjaHXhuqluIGvhu7kgdGh14bqtdCBkw7luZyBraGkgcGjDoXQgdHJp4buDbiB0aMOgbmggcGjhuqduIEVBIHbDoCBjw7MgdGjhu4Mga8OobSBkYW5oIHPDoWNoIG5ow6AgY3VuZyBj4bqlcCwgc+G6o24gcGjhuqltIMawdSB0acOqbiDEkcOhcCDhu6luZyB0acOqdSBjaHXhuqluOyDEkcOieSBsw6AgbuG7gW4gY+G7p2EgcXXhuqNuIGzDvSBj4bqldSBow6xuaC4iLCAib24iOiAiQ2jGsMahbmcgOSDCtyBUw7NtIHThuq90IGhp4buHbiB04bqhaTogYuG6o28gbeG6rXQsIFRTUk0sIEFJIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiMTEiOiB7ImsiOiAiQyIsICJlIjogIkPDoWMgbcO0IGjDrG5oIMSRYW5nIGNo4bqheSBsw6AgdGjDoG5oIHBo4bqnbiBFQSBoaeG7h24gY8OzLCBuw6puIMSRxrDhu6NjIHTDs20gdOG6r3Qg4bufIFBo4bqnbiAyICht4bulYyBI4buHIHRo4buRbmcgdsOgIOG7qW5nIGThu6VuZywgROG7ryBsaeG7h3UpLiBQaOG6p24gMyBkw6BuaCBjaG8gdGhheSDEkeG7lWkgZOG7sSBraeG6v247IFBNUCBsw6AgdMOgaSBsaeG7h3UgY+G6pXAgZOG7sSDDoW4uIMSQw6J5IGzDoCBjw6J1IHbhuq1uIGThu6VuZyBt4bufIHLhu5luZyBjaG8gZG9hbmggbmdoaeG7h3AgY8OzIEFJLiIsICJvbiI6ICJDaMawxqFuZyA5IMK3IFTDs20gdOG6r3QgaGnhu4duIHThuqFpOiBi4bqjbyBt4bqtdCwgVFNSTSwgQUkgwrcgbeG7qWMgVuG6rW4gZOG7pW5nIn0sICIxMiI6IHsiayI6ICJBIiwgImUiOiAiR2nhuqMgxJHhu4tuaCBs4bqtcCBr4bq/IGhv4bqhY2ggbsOqdSBuxINuZyBs4buxYywgbmd14buTbiBs4buxYyBt4bubaSBj4bqnbiBjw7MgxJHhu4MgdGjDoG5oIGPDtG5nIHRyb25nIGvhu4tjaCBi4bqjbjsgZ2nhuqMgxJHhu4tuaCBj4bunYSBr4buLY2ggYuG6o24gxJHGsOG7o2MgY2jhu41uIHRy4bufIHRow6BuaCBraW0gY2jhu4kgbmFtIGNobyBxdXnhur90IMSR4buLbmggdGhheSDEkeG7lWkgRUEgaGnhu4duIHThuqFpLiIsICJvbiI6ICJDaMawxqFuZyA5IMK3IFTDs20gdOG6r3QgdMawxqFuZyBsYWk6IGdp4bqjIMSR4buLbmgsIGPhuq1wIG5o4bqtdCwgdHLDrG5oIHThu7EsIEVBQ1IgwrcgbeG7qWMgSGnhu4N1In0sICIxMyI6IHsiayI6ICJEIiwgImUiOiAiQ+G6rXAgbmjhuq10IHF1YW4gxJFp4buDbSBwaOG6o2kgxJFpIHThu6sgdHLDqm4geHXhu5FuZyDEkeG7gyBnaeG7ryB0cuG7jW5nIHTDom0gY2hp4bq/biBsxrDhu6NjOiBt4bulYyB0acOqdSDihpIgZOG7i2NoIHbhu6Uga2luaCBkb2FuaCDihpIgbHXhu5NuZyB0aMO0bmcgdGluIOKGkiBo4buHIHRo4buRbmcg4oaSIGjhuqEgdOG6p25nLiBNdWEgY8O0bmcgbmdo4buHIHRyxrDhu5tjIHLhu5NpIHTDrG0gY2jhu5cgZMO5bmcgbMOgIGzDoG0gbmfGsOG7o2MuIEEgdsOgIEIgbMOgIHBow6F0IGJp4buDdSBzYWk7IEMgxJHDum5nIG5oxrBuZyBraMO0bmcgbGnDqm4gcXVhbiB0w6xuaCBodeG7kW5nLiIsICJvbiI6ICJDaMawxqFuZyA5IMK3IFTDs20gdOG6r3QgdMawxqFuZyBsYWk6IGdp4bqjIMSR4buLbmgsIGPhuq1wIG5o4bqtdCwgdHLDrG5oIHThu7EsIEVBQ1IgwrcgbeG7qWMgVuG6rW4gZOG7pW5nIn0sICIxNCI6IHsiayI6ICJEIiwgImUiOiAiR8OzaSBr4bq/IHRvw6FuIG3hu5tpIGNo4buJIG5o4bqtbiBk4buvIGxp4buHdSBxdWEgbOG7m3AgQVBJLCBuw6puIHBo4bqjaSBjw7MgbOG7m3Aga+G6v3QgbuG7kWkgKDIpIHRyxrDhu5tjLCBTSVRTIG7hu5FpIHbDoG8gKDMpIMSR4buDIGThu68gbGnhu4d1IGLDoW4gaMOgbmcgc+G6tW4gc8OgbmcsIHLhu5NpIG3hu5tpIHRoYXkga+G6vyB0b8OhbiBjaGkgcGjDrSAoMSkuIEvhur8gaG/huqFjaCB0csOsbmggdOG7sSB44butIGzDvSDEkcO6bmcgbmjhu69uZyBwaOG7pSB0aHXhu5ljIG5oxrAgduG6rXkuIiwgIm9uIjogIkNoxrDGoW5nIDkgwrcgVMOzbSB04bqvdCB0xrDGoW5nIGxhaTogZ2nhuqMgxJHhu4tuaCwgY+G6rXAgbmjhuq10LCB0csOsbmggdOG7sSwgRUFDUiDCtyBt4bupYyBW4bqtbiBk4bulbmcifSwgIjE1IjogeyJrIjogIkEiLCAiZSI6ICJRdeG6o24gbMO9IGPhuqV1IGjDrG5oIHnDqnUgY+G6p3UgbeG7jWkgdGhheSDEkeG7lWkgxJFpIHF1YSBFQUNSOyB0acOqdSBjaHXhuqluIMSRxrDhu6NjIHR1w6JuIHRo4bunIGhv4bq3YyBtaeG7hW4gdHLhu6sgdGhlbyBxdXkgdHLDrG5oIHRow6BuaCB2xINuLCB2w6AgbWnhu4VuIHRy4burIGPDsyB0aOG7nWkgaOG6oW4gxJHhu4MgY3Xhu5FpIGPDuW5nIHRpw6p1IGNodeG6qW4gduG6q24gxJHGsOG7o2MgdGjhu7FjIGhp4buHbi4iLCAib24iOiAiQ2jGsMahbmcgOSDCtyBUw7NtIHThuq90IHTGsMahbmcgbGFpOiBnaeG6oyDEkeG7i25oLCBj4bqtcCBuaOG6rXQsIHRyw6xuaCB04buxLCBFQUNSIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiMTYiOiB7ImsiOiAiRCIsICJlIjogIkVBIGNo4buJIGhp4buHdSBxdeG6oyBraGkgbmd14buTbiBs4buxYyDEkcaw4bujYyDDoXAgZOG7pW5nIMSRw7puZyB2w6BvIGtob+G6o25nIHRy4buRbmcgaGnhu4d1IHN14bqldDsga2hv4bqjbmcgdHLhu5FuZyBo4bqndSBuaMawIGx1w7RuIGPDsyB0cm9uZyBraGkgbmd14buTbiBs4buxYyBjw7MgaOG6oW4sIG7Dqm4gY+G6p24gbOG6rXAga+G6vyBob+G6oWNoIHbhu5FuIHbDoCBxdeG6o24gbMO9IGThu7Egw6FuIMSR4buDIGNo4buNbiB2w6AgbMOgbSDEkcO6bmcuIiwgIm9uIjogIkNoxrDGoW5nIDEwIMK3IEvhur8gaG/huqFjaCB24buRbiwgY2h1IHRyw6xuaCBDUElDIMK3IG3hu6ljIEhp4buDdSJ9LCAiMTciOiB7ImsiOiAiQiIsICJlIjogIuG7niBnaWFpIMSRb+G6oW4gTOG7sWEgY2jhu41uLCDEkeG7gSB4deG6pXQgxJHGsOG7o2MgeMOpdCB24buBIGdpw6EgdHLhu4ssIGxpw6puIGvhur90LCDEkeG7mSBt4bqhbmggaOG7kyBzxqEgxJHhuqd1IHTGsCwgZ2nhuqNpIHBow6FwIGvhu7kgdGh14bqtdCwgYuG6o28gbeG6rXQsIHLhu6dpIHJvLCBs4bujaSBuaHXhuq1uOyBuaGnhu4F1IGRvYW5oIG5naGnhu4dwIHjDqXQgdGhlbyBuaMOzbSDEkeG7i25oIGvhu7MgY2hvIGto4bubcCBjaHUga+G7syBuZ8OibiBzw6FjaC4iLCAib24iOiAiQ2jGsMahbmcgMTAgwrcgS+G6vyBob+G6oWNoIHbhu5FuLCBjaHUgdHLDrG5oIENQSUMgwrcgbeG7qWMgVuG6rW4gZOG7pW5nIn0sICIxOCI6IHsiayI6ICJBIiwgImUiOiAiR2lhaSDEkW/huqFuIEtp4buDbSBzb8OhdCDEkcOhbmggZ2nDoSBk4buxIMOhbiDEkWFuZyBjaOG6oXkgduG7gSBjaGkgcGjDrSwgdGnhur9uIMSR4buZLCBt4buRYyBoaeG7h3Ugc3XhuqV0IHbDoCBxdeG6o24gbMO9IHLhu6dpIHJvLCBzbyB24bubaSDGsOG7m2MgdMOtbmggY8ahIHPhu58uIiwgIm9uIjogIkNoxrDGoW5nIDEwIMK3IEvhur8gaG/huqFjaCB24buRbiwgY2h1IHRyw6xuaCBDUElDIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiMTkiOiB7ImsiOiAiQyIsICJlIjogIkdpYWkgxJFv4bqhbiDEkMOhbmggZ2nDoSBn4buTbSBQSVIgY2hvIGThu7Egw6FuIMSRw6MgeG9uZyAocsO6dCBiw6BpIGjhu41jKSB2w6AgxJHDoW5oIGdpw6EgxJHhu4tuaCBr4buzIGjhu4cgdGjhu5FuZyDEkWFuZyB24bqtbiBow6BuaCB4ZW0gY8OybiBnacOhIHRy4buLIHRp4bq/cCB04bulYyBraMO0bmcuIiwgIm9uIjogIkNoxrDGoW5nIDEwIMK3IEvhur8gaG/huqFjaCB24buRbiwgY2h1IHRyw6xuaCBDUElDIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiMjAiOiB7ImsiOiAiQyIsICJlIjogIlBNUCBob8OgbiBjaOG7iW5oIChn4buTbSBwaMOibiB0w61jaCBjaGkgcGjDrSDigJMgbOG7o2kgw61jaCkg4bufIGdpYWkgxJFv4bqhbiBM4bqtcCBr4bq/IGhv4bqhY2ggdGjDrCDEkeG6p3UgdMawIG3hu5tpIGNodXnhu4NuIHNhbmcgTOG7sWEgY2jhu41uOyB04bqhaSDEkcOzIGJhbiBsw6NuaCDEkeG6oW8geMOpdCBnacOhIHRy4buLLCBsacOqbiBr4bq/dCwgxJHhu5kgbeG6oW5oIGjhu5Mgc8ahIMSR4bqndSB0xrAsIHLhu6dpIHJvLCBs4bujaSBuaHXhuq1uIMSR4buDIHF1eeG6v3QgxJHhu4tuaCB0w6BpIHRy4bujLiBQTVAgduG6q24gxJHGsOG7o2MgdGluaCBjaOG7iW5oIHNhdSBraGkgY2jhu41uLiIsICJvbiI6ICJDaMawxqFuZyAxMCDCtyBL4bq/IGhv4bqhY2ggduG7kW4sIGNodSB0csOsbmggQ1BJQyDCtyBt4bupYyBIaeG7g3UifSwgIjIxIjogeyJrIjogIkIiLCAiZSI6ICJDViA9IDQ4MCDiiJIgNTQwID0g4oiSNjAgdHJp4buHdSAodsaw4bujdCBjaGkpOyBTViA9IDQ4MCDiiJIgNjAwID0g4oiSMTIwIHRyaeG7h3UgKGNo4bqtbSB0aeG6v24gxJHhu5kpLiBLw70gaGnhu4d1IFBWLCBFViwgQUMgdGhlbyBjw6FjaCBn4buNaSBjaHXhuqluIGPhu6dhIFBNSSwgYuG7lSBzdW5nIGNobyDDvSBFVk0gdHJvbmcgZ2nDoW8gdHLDrG5oLiIsICJvbiI6ICJDaMawxqFuZyAxMCDCtyBLaeG7g20gc2/DoXQgYuG6sW5nIEVWTSDCtyBt4bupYyBW4bqtbiBk4bulbmcifSwgIjIyIjogeyJrIjogIkQiLCAiZSI6ICJLaMOhaSBuaeG7h20gY2jDrW5oIGPhu6dhIEVWTTogZOG7sSDDoW4gbOG7h2NoIMSRw6FuZyBr4buDIGPDoG5nIGzDonUgY8Ogbmcga2jDsyB0cuG7nyBs4bqhaSDEkcaw4budbmcgY8ahIHPhu58sIG7Dqm4gY+G6p24gcGjDoXQgaGnhu4duIHPhu5ttIMSR4buDIGtow7RpIHBo4bulYyBob+G6t2MgbOG6rXAgbOG6oWkgxJHGsOG7nW5nIGPGoSBz4bufIG7hur91IHnDqnUgY+G6p3UgdMSDbmcuIiwgIm9uIjogIkNoxrDGoW5nIDEwIMK3IEtp4buDbSBzb8OhdCBi4bqxbmcgRVZNIMK3IG3hu6ljIEhp4buDdSJ9LCAiMjMiOiB7ImsiOiAiQSIsICJlIjogIlNWID0gRVYg4oiSIFBWID0gMCBuw6puIMSRw7puZyB0aeG6v24gxJHhu5k7IENWID0gRVYg4oiSIEFDID0g4oiSNjAgdHJp4buHdSBuw6puIHbGsOG7o3QgY2hpIDYwIHRyaeG7h3UuIiwgIm9uIjogIkNoxrDGoW5nIDEwIMK3IEtp4buDbSBzb8OhdCBi4bqxbmcgRVZNIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiMjQiOiB7ImsiOiAiQSIsICJlIjogIkNQSUMgY2jhu6cgeeG6v3UgbMOgIHF1eeG6v3QgxJHhu4tuaCDEkeG6p3UgdMawIHTDoGkgY2jDrW5oIG7Dqm4gQ0ZPIGNo4buJIMSR4bqhbzsgdHJvbmcgZG9hbmggbmdoaeG7h3AgbOG6pXkgdGjDtG5nIHRpbiBsw6BtIHRydW5nIHTDom0sIENJTyBwaOG6o2kgbMOgIMSR4buRaSB0w6FjIMSR4buDIHTDrWNoIGjhu6NwIENQSUMgduG7m2kgcXV5IHRyw6xuaCBxdeG6o24gbMO9IEVBLiIsICJvbiI6ICJDaMawxqFuZyAxMCDCtyBRdeG6o24gdHLhu4sgxJHhuqd1IHTGsCAoQ0ZPLCBDSU8sIENQQiwgQ1BXRykgwrcgbeG7qWMgSGnhu4N1In0sICIyNSI6IHsiayI6ICJDIiwgImUiOiAiQ1BXRyBnacO6cCBQTSBjaHXhuqluIGLhu4sgUE1QLCBuaOG6pXQgbMOgIGjhu5Mgc8ahIMSR4bqndSB0xrAsIHbDoCB0aOG7sWMgaGnhu4duIHBow6JuIHTDrWNoIGNoaSBwaMOtIOKAkyBs4bujaSDDrWNoLiBFQVdHIGxvIHBow6JuIHTDrWNoIGvhu7kgdGh14bqtdCwga2nhur9uIHRyw7pjOyBFU0MgxJHhu4tuaCBoxrDhu5tuZyBjaMOtbmggc8OhY2gg4bufIGPhuqVwIGNhbyBuaOG6pXQuIiwgIm9uIjogIkNoxrDGoW5nIDEwIMK3IFF14bqjbiB0cuG7iyDEkeG6p3UgdMawIChDRk8sIENJTywgQ1BCLCBDUFdHKSDCtyBt4bupYyBW4bqtbiBk4bulbmcifSwgIjI2IjogeyJrIjogIkQiLCAiZSI6ICJDUEIgeMOhYyDEkeG7i25oIGPDoWMgY2jGsMahbmcgdHLDrG5oIMSRYW5nIHRo4buxYyBoaeG7h24gY8OzIHRp4bq/cCB04bulYyBnaWEgdMSDbmcgZ2nDoSB0cuG7iyBraMO0bmc7IG3hu5dpIGtob+G6o24gxJHhuqd1IHTGsCB0cm9uZyBkYW5oIG3hu6VjIGPhuqduIMSRxrDhu6NjIHjDqXQgbOG6oWkg4bufIG3hu5FjIHF1YW4gdHLhu41uZyBob+G6t2Mgw610IG5o4bqldCBt4buXaSBuxINtIG3hu5l0IGzhuqduLiBFQVdHIGNo4buJIHBow6JuIHTDrWNoLCBraMO0bmcgcXV54bq/dCDEkeG7i25oLiIsICJvbiI6ICJDaMawxqFuZyAxMCDCtyBRdeG6o24gdHLhu4sgxJHhuqd1IHTGsCAoQ0ZPLCBDSU8sIENQQiwgQ1BXRykgwrcgbeG7qWMgVuG6rW4gZOG7pW5nIn0sICIyNyI6IHsiayI6ICJDIiwgImUiOiAiROG7sSDDoW4gbMOgIG7hu5cgbOG7sWMgdOG6oW0gdGjhu51pIHThuqFvIHJhIGvhur90IHF14bqjIGR1eSBuaOG6pXQ7IGNoxrDGoW5nIHRyw6xuaCBsw6AgbuG7lyBs4buxYyBsacOqbiB04bulYyBxdeG6o24gbMO9IG5ndeG7k24gbOG7sWMsIG7Eg25nIGzhu7FjIGhp4buHbiBjw7MuIFbhuq1uIGjDoG5oLCBkdXkgdHLDrCBsacOqbiB04bulYyBsw6AgY2jGsMahbmcgdHLDrG5oOyBiYSBwaMawxqFuZyDDoW4ga2lhIGPDsyDEkWnhu4NtIGvhur90IHRow7pjLiIsICJvbiI6ICJDaMawxqFuZyAxMCDCtyBE4buxIMOhbiDigJMgY2jGsMahbmcgdHLDrG5oLCBQTVAsIMSR4bqndSB0xrAgQUkgwrcgbeG7qWMgVuG6rW4gZOG7pW5nIn0sICIyOCI6IHsiayI6ICJDIiwgImUiOiAiTGnDqm4ga+G6v3Qga2nhur9uIHRyw7pjIHhlbSBk4buxIMOhbiBjw7MgdMOtY2ggaOG7o3AgduG7m2kgdGjDoG5oIHBo4bqnbiBFQSBraMOhYywgdHXDom4gdGjhu6cgdGnDqnUgY2h14bqpbiBk4buvIGxp4buHdSDEkcOjIGR1eeG7h3QsIGPDsyB04bqhbyB0csO5bmcgbOG6t3Aga2jDtG5nOyBwaOG6p24gbsOgeSDEkcaw4bujYyB0aOG6o28gbHXhuq1uIHbhu5tpIEVBV0cuIiwgIm9uIjogIkNoxrDGoW5nIDEwIMK3IEThu7Egw6FuIOKAkyBjaMawxqFuZyB0csOsbmgsIFBNUCwgxJHhuqd1IHTGsCBBSSDCtyBt4bupYyBW4bqtbiBk4bulbmcifSwgIjI5IjogeyJrIjogIkIiLCAiZSI6ICJQaMawxqFuZyDDoW4gdOG7kXQgbmjhuqV0IMSRxrDhu6NjIGNo4buNbiB0aGVvIDcgdGnDqnUgY2jDrTogbGnDqm4ga+G6v3QgY2hp4bq/biBsxrDhu6NjLCBsacOqbiBr4bq/dCBraeG6v24gdHLDumMsIFJPSSwgZ2nhuqNpIHBow6FwIGLhuqNvIG3huq10LCBt4bupYyBy4bunaSBybywgVENPLCBuZ3Xhu5NuIGzhu7FjIHPhurVuIGPDsy4gS2jDtG5nIHRpw6p1IGNow60gxJHGoW4gbOG6uyBuw6BvIHF1eeG6v3QgxJHhu4tuaC4iLCAib24iOiAiQ2jGsMahbmcgMTAgwrcgROG7sSDDoW4g4oCTIGNoxrDGoW5nIHRyw6xuaCwgUE1QLCDEkeG6p3UgdMawIEFJIMK3IG3hu6ljIFbhuq1uIGThu6VuZyJ9LCAiMzAiOiB7ImsiOiAiQiIsICJlIjogIsSQ4bqndSB0xrAgQUkgduG6q24gxJFpIMSR4bunIDQgZ2lhaSDEkW/huqFuIHbDoCBxdWEgQ1BCLiDhu54gZ2lhaSDEkW/huqFuIEzhu7FhIGNo4buNbiBuw6puIGR1eeG7h3QgdGjhu60gbmdoaeG7h20gY8OzIHRpw6p1IGNow60gZOG7q25nIHbDoCB0w61uaCDEkeG7pyBjaGkgcGjDrSB24bqtbiBow6BuaCwgZ2nDoW0gc8OhdCBtw7QgaMOsbmggKHTGsCB24bqlbiB0w6BpIGNow61uaCB0aHXhu5ljIG5ow7NtIGPDsyB5w6p1IGPhuqd1IGNo4bq3dCBoxqFuIHRoZW8gTHXhuq10IFRyw60gdHXhu4cgbmjDom4gdOG6oW8pLiBDYW0ga+G6v3QgxJHhu5kgY2jDrW5oIHjDoWMgY+G7p2EgbmjDoCBjdW5nIGPhuqVwIGtow7RuZyB0aGF5IGNobyB2aeG7h2MgdGjhu60gbmdoaeG7h20gdsOgIGdpw6FtIHPDoXQuIiwgIm9uIjogIkNoxrDGoW5nIDEwIMK3IEThu7Egw6FuIOKAkyBjaMawxqFuZyB0csOsbmgsIFBNUCwgxJHhuqd1IHTGsCBBSSDCtyBt4bupYyBW4bqtbiBk4bulbmcifX0="), c => c.charCodeAt(0))));
+const LET = ["A","B","C","D"];
+const QMAP = {}; Q.forEach(q => QMAP[q.n] = q);
+const GMAP = {}; GROUPS.forEach(g => GMAP[g.id] = g);
+
+/* ====== LƯU TRỮ AN TOÀN ====== */
+const LS = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const STORE = CFG.store + "_state_v1", KEYSTORE = "quiz_gemini_key", MODELSTORE = "quiz_gemini_model";
+let SAVE_ENABLED = true;
+
+/* ====== TRẠNG THÁI ====== */
+let state = { mode:"full", answers:{}, graded:false, result:null, info:{hoTen:"",maSV:"",lop:""}, ai:null };
+function loadState(){
+  const raw = LS.get(STORE); if(!raw) return;
+  try{ const s = JSON.parse(raw); if(s && typeof s === "object") state = Object.assign(state, s); }catch(e){}
+}
+function saveState(){ if(SAVE_ENABLED) LS.set(STORE, JSON.stringify(state)); }
+function idsFor(mode){ return mode === "p12" ? PACK12.slice() : Q.map(q => q.n); }
+/* ====== CÂU ĐIỀN MÃ ====== */
+function isFill(n){ return QMAP[n].type === "fill"; }
+function nBlank(n){ return isFill(n) ? KEY[n].k.length : 0; }
+function ansDone(n, a){ if(a === undefined) a = state.answers[n]; if(!isFill(n)) return !!a; return Array.isArray(a) && a.length === nBlank(n) && a.every(x => x !== null && x !== undefined); }
+function ansWords(n, a){ return Array.from({length: nBlank(n)}, (_, i) => (a && a[i] != null) ? QMAP[n].bank[a[i]] : null); }
+function isRight(n, a){
+  const k = KEY[n].k;
+  if(!isFill(n)) return a != null && a === k;
+  if(!ansDone(n, a)) return false;
+  const w = ansWords(n, a).join("\u0001");
+  return [k].concat(KEY[n].alt || []).some(x => x.join("\u0001") === w);
+}
+function keyText(n){ return isFill(n) ? KEY[n].k.map((w, i) => `(${i + 1}) ${w}`).join("  ") : KEY[n].k; }
+function ansText(n, a){ if(!isFill(n)) return a || ""; return ansWords(n, a).map((w, i) => `(${i + 1}) ${w == null ? "…" : w}`).join("  "); }
+function shortAns(n, a){ if(!isFill(n)) return a || "-"; return ansDone(n, a) ? ansWords(n, a).join("/") : (a && a.some(x => x != null) ? ansWords(n, a).map(w => w || "…").join("/") : "-"); }
+/* đáp án đúng dưới dạng chỉ số thẻ (dùng cho tự kiểm tra) */
+function rightAns(n){
+  if(!isFill(n)) return KEY[n].k;
+  const used = new Set();
+  return KEY[n].k.map(w => { const i = QMAP[n].bank.findIndex((x, j) => x === w && !used.has(j)); used.add(i); return i; });
+}
+function wrongAns(n){
+  const L = ["A","B","C","D"];
+  if(!isFill(n)) return L[(L.indexOf(KEY[n].k) + 1) % 4];
+  const r = rightAns(n), bank = QMAP[n].bank;
+  const spare = bank.findIndex((w, j) => !r.includes(j) && w !== KEY[n].k[0]);
+  let a = r.slice();
+  if(spare >= 0) a[0] = spare; else a = r.slice(1).concat(r[0]);
+  return isRight(n, a) ? null : a;
+}
+
+/* ====== CHẤM ĐIỂM (hàm thuần, chạy offline) ====== */
+function grade(answers, ids){
+  const per = []; let correct = 0;
+  const groups = {};
+  ids.forEach(n => {
+    const chosen = answers[n] || null;
+    const ok = isRight(n, chosen);
+    if(ok) correct++;
+    QMAP[n].gs.forEach(g => {            // một câu có thể thuộc nhiều nhóm
+      if(!groups[g]) groups[g] = {total:0, correct:0, qs:[]};
+      groups[g].total++; if(ok) groups[g].correct++; groups[g].qs.push(n);
+    });
+    per.push({n, chosen, key:KEY[n].k, ok});
+  });
+  const total = ids.length;
+  const score = total ? correct * 10 / total : 0;
+  let pass = null;
+  if(PACK12.length && ids.length === PACK12.length && ids.every((n,i) => n === PACK12[i])){
+    const okSet = new Set(per.filter(p => p.ok).map(p => p.n));
+    const missing = PACK12_RULE.need.filter(r => !r.q.some(n => okSet.has(n))).map(r => r.name);
+    pass = { ok: correct >= PACK12_RULE.min && missing.length === 0, missing };
+  }
+  return { per, correct, total, score, groups, pass };
+}
+function fmtScore(x){ const r = Math.round(x * 100) / 100; return r.toLocaleString("vi-VN", {maximumFractionDigits:2}); }
+
+/* ====== DỰNG GIAO DIỆN ====== */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function rich(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, (m, t) => "<b>" + t + "</b>"); }
+
+const SMALL = new Set(CFG.small || []);
+function figHTML(id, alt){
+  if(!id || !IMG[id]) return "";
+  const small = SMALL.has(id);
+  // Hình rộng giữ tối thiểu FIG_SCALE kích thước gốc để chữ trong hình đọc được trên điện thoại;
+  // khi màn hình hẹp hơn, hình vuốt ngang bên trong khung (trang không bị cuộn ngang).
+  const w = (CFG.imgw || {})[id], mw = w ? Math.round(w * FIG_SCALE) : 0;
+  return `<div class="fig${small ? " small" : ""}" data-img="${id}" role="button" tabindex="0" aria-label="Phóng to hình"><div class="figscroll"><img src="${IMG[id]}" alt="${esc(alt)}" decoding="async"${mw ? ` style="min-width:${mw}px"` : ""}></div><p class="hint">← Vuốt ngang để xem hết hình →</p><span class="zoom" aria-hidden="true">⤢</span></div>`;
+}
+const FIG_SCALE = 0.42;
+function markWide(){ document.querySelectorAll(".fig").forEach(f => { const sc = f.querySelector(".figscroll"); f.classList.toggle("wide", !!sc && sc.scrollWidth > sc.clientWidth + 2); }); }
+window.addEventListener("resize", markWide); window.addEventListener("load", markWide);
+
+function renderQuestions(){
+  const ids = idsFor(state.mode);
+  const box = $("#qs"); box.innerHTML = "";
+  ids.forEach((n, idx) => {
+    const q = QMAP[n];
+    if(q.part && state.mode !== "p12"){ const h = document.createElement("h2"); h.className = "part"; h.textContent = q.part; box.appendChild(h); }
+    const sec = document.createElement("section");
+    sec.className = "card q"; sec.id = "q" + n;
+    sec.innerHTML =
+      `<span class="gtag">${q.gs.map(g => esc(GMAP[g].name)).join(" · ")}</span>
+       <p class="stem"><span class="num">Câu ${n}.</span> ${rich(q.t)}<span class="rtag"></span></p>
+       ${q.f ? figHTML(q.f, "Hình câu " + n) : ""}
+       ${q.type === "fill" ? fillHTML(q) : codeHTML(q) + `<div class="opts" role="radiogroup" aria-label="Phương án câu ${n}">
+         ${q.o.map((o,i) => `<label class="opt" data-l="${LET[i]}"><input type="radio" name="a${n}" value="${LET[i]}"><span class="L">${LET[i]}</span><span class="tx${q.oc ? " optcode" : ""}">${esc(o)}</span></label>`).join("")}
+       </div>`}
+       <div class="fbw"></div>`;
+    box.appendChild(sec);
+    const a = state.answers[n];
+    if(q.type === "fill") syncFill(n);
+    else if(a){ const r = sec.querySelector(`input[value="${a}"]`); if(r){ r.checked = true; r.closest(".opt").classList.add("sel"); } }
+  });
+  updateProgress();
+  if(state.graded && state.result) showGraded(state.result);
+  markWide();
+}
+
+function blocksHTML(q){
+  return q.blocks.map(b => b.code ? `<div class="code" role="group" aria-label="Đoạn lệnh câu ${q.n}">${b.code.map(l => `<div class="cl">${esc(Array.isArray(l) ? l.join(" ") : l)}</div>`).join("")}</div>`
+    : b.figs ? `<div class="figchips">${b.figs.map((id, k) => `<button type="button" class="fig chip" data-img="${id}">🖼 Xem ${esc(b.names[k])}</button>`).join("")}</div>` : b.table ? tableHTML(b.table) : b.img ? figHTML(b.img, "Hình câu " + q.n) : b.cap ? `<p class="cap note" style="margin:-6px 0 10px;text-align:center">${esc(b.cap)}</p>` : `<p class="stem">${rich(b.p)}</p>`).join("");
+}
+function tableHTML(t){
+  return `<div class="dtabw"><table class="dtab">${t.head ? `<thead><tr>${t.head.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${(t.head || t.rows[0] || []).length > 4 ? `<p class="note" style="text-align:center;margin:-6px 0 10px">← Vuốt ngang để xem hết bảng →</p>` : ""}`;
+}
+function blocksText(q){
+  if(q.blocks) return q.blocks.map(b => b.figs ? "[Dùng lại " + b.names.join(", ") + " đã nêu ở câu trước]" : b.table ? (b.table.head ? [b.table.head].concat(b.table.rows) : b.table.rows).map(r => r.join(" | ")).join("\n") : b.code ? b.code.map(l => Array.isArray(l) ? l.join(" ") : l).join("\n") : b.img ? "[hình minh hoạ của câu]" : b.cap ? "" : b.p).filter(Boolean).join("\n") + "\n";
+  return q.code ? "Đoạn lệnh:\n" + q.code.map(l => l.join(" ")).join("\n") + "\n" : "";
+}
+function codeHTML(q){ if(q.blocks) return blocksHTML(q); return q.code ? `<div class="code" role="group" aria-label="Đoạn lệnh câu ${q.n}">${q.code.map(l => `<div class="cl">${esc(l.join(" "))}</div>`).join("")}</div>` : ""; }
+function fillHTML(q){
+  const code = q.code.map(line => `<div class="cl">${line.map(seg => typeof seg === "string" ? esc(seg) + " " : `<select class="blank" data-b="${seg.b}" aria-label="Ô (${seg.b + 1}) câu ${q.n}"><option value="">(${seg.b + 1}) ……</option>${q.bank.map((w, i) => `<option value="${i}">${esc(w)}</option>`).join("")}</select> `).join("")}</div>`).join("");
+  return `<div class="code" role="group" aria-label="Đoạn mã câu ${q.n}">${code}</div>
+    <p class="note bankhint">Từ khoá — chạm một ô trống rồi chạm thẻ (hoặc chọn ngay trong ô). Mỗi thẻ dùng tối đa một lần; có cả từ nhiễu. Chạm lại thẻ đã dùng để gỡ ra.</p>
+    <div class="bank">${q.bank.map((w, i) => `<button type="button" class="chip" data-i="${i}">${esc(w)}</button>`).join("")}</div>`;
+}
+const ACTIVE = {};
+function syncFill(n){
+  const sec = document.getElementById("q" + n); if(!sec) return;
+  const a = state.answers[n] || [];
+  sec.querySelectorAll("select.blank").forEach(sel => {
+    const b = +sel.dataset.b, v = a[b];
+    sel.value = v == null ? "" : String(v);
+    sel.classList.toggle("filled", v != null);
+    sel.classList.toggle("act", !state.graded && ACTIVE[n] === b);
+    [...sel.options].forEach(o => { if(o.value !== "") o.disabled = a.some((x, j) => j !== b && x === +o.value); });
+  });
+  sec.querySelectorAll(".chip").forEach(c => c.classList.toggle("used", a.includes(+c.dataset.i)));
+}
+function setBlank(n, b, v){
+  if(state.graded) return;
+  const a = (state.answers[n] || []).slice(); while(a.length < nBlank(n)) a.push(null);
+  if(v != null){ const j = a.indexOf(v); if(j >= 0 && j !== b) a[j] = null; }
+  a[b] = v; state.answers[n] = a;
+  const nxt = a.findIndex(x => x == null); ACTIVE[n] = nxt >= 0 ? nxt : undefined;
+  saveState(); syncFill(n); updateProgress();
+}
+
+function updateProgress(){
+  const ids = idsFor(state.mode);
+  const done = ids.filter(n => ansDone(n)).length;
+  $("#progTxt").textContent = state.graded ? `Đã chấm: ${state.result.correct}/${state.result.total} câu đúng` : `Đã làm ${done}/${ids.length}`;
+  $("#progFill").style.width = (done / ids.length * 100) + "%";
+  $("#topSubmit").textContent = state.graded ? "Xem kết quả" : "Nộp bài";
+}
+
+/* ====== NỘP BÀI ====== */
+let warnedOnce = false;
+function submit(force){
+  if(state.graded){ $("#resultCard").scrollIntoView({behavior:"smooth"}); return; }
+  const ids = idsFor(state.mode);
+  const missing = ids.filter(n => !ansDone(n));
+  if(missing.length && !force && !warnedOnce){
+    warnedOnce = true;
+    const w = $("#submitWarn");
+    w.innerHTML = `Còn ${missing.length} câu chưa chọn: ${missing.map(n => `<a href="#q${n}">Câu ${n}</a>`).join(", ")}. Câu bỏ trống (hoặc câu điền mã còn ô trống) tính là sai. Bấm <b>Nộp bài</b> lần nữa để nộp luôn.`;
+    w.classList.remove("hidden");
+    w.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  const res = grade(state.answers, ids);
+  state.graded = true; state.result = res; state.ai = null;
+  saveState();
+  showGraded(res);
+  $("#submitWarn").classList.add("hidden");
+  $("#resultCard").scrollIntoView({behavior:"smooth"});
+}
+
+function showGraded(res){
+  document.body.classList.add("graded");
+  document.querySelectorAll("#qs input").forEach(i => i.disabled = true);
+  res.per.forEach(p => {
+    const sec = document.getElementById("q" + p.n); if(!sec) return;
+    sec.classList.add(p.ok ? "r-ok" : "r-bad");
+    const blank = isFill(p.n) ? !(p.chosen && p.chosen.some(x => x != null)) : !p.chosen;
+    sec.querySelector(".rtag").innerHTML = p.ok ? `<span class="tag ok">✓ Đúng</span>` : (!blank ? `<span class="tag bad">✗ Sai</span>` : `<span class="tag skip">○ Bỏ trống</span>`);
+    if(isFill(p.n)){
+      syncFill(p.n);
+      const w = ansWords(p.n, p.chosen), alts = [KEY[p.n].k].concat(KEY[p.n].alt || []);
+      const best = alts.reduce((m, x) => x.filter((y, i) => y === w[i]).length > m.filter((y, i) => y === w[i]).length ? x : m, alts[0]);
+      sec.querySelectorAll("select.blank").forEach(sel => { const b = +sel.dataset.b; sel.classList.add(w[b] != null && w[b] === best[b] ? "ok" : "bad"); });
+    }
+    sec.querySelectorAll(".opt").forEach(o => {
+      o.classList.remove("sel");
+      if(o.dataset.l === p.key && !p.ok) o.classList.add("isKey");
+      if(o.dataset.l === p.key && p.ok) o.classList.add("isKey");
+      if(o.dataset.l === p.chosen && !p.ok) o.classList.add("isWrong");
+    });
+    if(!p.ok){
+      const k = KEY[p.n];
+      const af = k.af ? figHTML(k.af, "Hình đáp án câu " + p.n) + `<p class="cap">Hình đáp án: ${esc(k.afc)}</p>` : "";
+      const fill = isFill(p.n);
+      const said = fill ? (blank ? "Em chưa điền. " : `Em điền: <span class="kcode">${esc(ansText(p.n, p.chosen))}</span>.<br>`) : (p.chosen ? `Em chọn <b>${p.chosen}</b>. ` : "Em bỏ trống. ");
+      const alt = fill && KEY[p.n].alt ? `<br><span class="note">Cũng chấm đúng: ${KEY[p.n].alt.map(x => `<span class="kcode">${esc(x.join(" · "))}</span>`).join("; ")}</span>` : "";
+      sec.querySelector(".fbw").innerHTML =
+        `<div class="fb"><p style="margin:0 0 6px">${said}Đáp án đúng: <b class="k${fill ? " kcode" : ""}">${esc(keyText(p.n))}</b>${alt}</p>
+         <p style="margin:0">${esc(k.e)}</p>${af}
+         <p class="cap">Ôn lại: ${esc(k.on || QMAP[p.n].gs.map(g => GMAP[g].ref).join("; "))}</p></div>`;
+    }
+  });
+  renderResult(res);
+  updateProgress(); markWide();
+  $("#submitBox").classList.add("hidden");
+  $("#aiResult").classList.remove("hidden"); updateAIState();
+  $("#aiHint").textContent = res.correct === res.total ? "Em đúng hết. AI vẫn có thể gợi ý bài nâng cao cho tuần tới." : `AI sẽ giải thích ${res.total - res.correct} câu sai và gợi ý việc luyện tuần tới.`;
+  if(state.ai) renderAI(state.ai);
+}
+
+function renderResult(res){
+  const box = $("#resultCard");
+  const gids = GROUPS.map(g => g.id).filter(id => res.groups[id]);
+  const bars = gids.map(id => {
+    const g = res.groups[id], pct = Math.round(g.correct / g.total * 100);
+    return `<div class="bar" title="${esc(GMAP[id].name)}: ${g.correct}/${g.total} câu đúng (${pct}%)">
+      <div class="lab"><span>${esc(GMAP[id].name)}${pct < 50 ? `<span class="need">· cần ôn</span>` : ""}</span><span>${g.correct}/${g.total} · ${pct}%</span></div>
+      <div class="tr" role="img" aria-label="${esc(GMAP[id].name)} ${pct} phần trăm"><div class="fi" style="width:${pct}%"></div><div class="tick"></div></div></div>`;
+  }).join("");
+  const wrong = res.per.filter(p => !p.ok);
+  const P = PACK12.length;
+  const passHTML = res.pass ? (res.pass.ok ? `<span class="pass y">✓ Đạt tiêu chí gói ${P} câu</span>`
+      : `<span class="pass n">✗ Chưa đạt tiêu chí gói ${P} câu</span><p class="note" style="margin:6px 0 0">Cần ≥ ${PACK12_RULE.min}/${P} câu đúng${PACK12_RULE.need.length ? " và đúng ít nhất một câu ở mỗi nhóm " + PACK12_RULE.need.map(r => r.name).join(", ") : ""}${res.pass.missing.length ? "; còn thiếu: " + res.pass.missing.join(", ") : ""}.</p>`) : "";
+  const info = state.info;
+  box.innerHTML = `
+    <h2>Kết quả</h2>
+    ${(info.hoTen || info.maSV || info.lop) ? `<p class="note" style="margin:0 0 8px">${esc([info.hoTen, info.maSV, info.lop].filter(Boolean).join(" · "))}</p>` : ""}
+    <div class="score"><span class="big" id="scoreVal">${fmtScore(res.score)}</span><span class="of">/ 10 điểm</span>
+      <span class="of" id="scoreCount">· ${res.correct}/${res.total} câu đúng</span></div>
+    ${passHTML}
+    <h3 style="margin-top:18px">Kết quả theo ${esc(CFG.groups_label)}</h3>
+    <div class="chart" id="chart">${bars}</div>
+    <p class="legend">Thanh cho biết tỉ lệ câu đúng trong từng nhóm. ${CFG.multi_group ? "Một câu có thể thuộc nhiều nhóm nên được tính ở mọi nhóm đó. " : ""}Vạch mờ đánh dấu mốc 70%; nhóm dưới 50% được ghi “cần ôn”.</p>
+    ${wrong.length ? `<h3 style="margin-top:14px">Câu cần xem lại (${wrong.length})</h3>
+      <div class="wrong-list">${wrong.map(p => `<div><a href="#q${p.n}">Câu ${p.n}</a> — ${isFill(p.n) ? `em điền ${esc(shortAns(p.n, p.chosen))}, đúng là <b class="kcode">${esc(KEY[p.n].k.join("/"))}</b>` : `${p.chosen ? `em chọn ${p.chosen}` : "em bỏ trống"}, đáp án đúng <b>${p.key}</b>`}</div>`).join("")}</div>`
+      : `<p class="okmsg">Em trả lời đúng tất cả các câu. Rất tốt!</p>`}
+    <div class="row noprint" style="margin-top:16px">
+      <button type="button" id="copyRes">Sao chép kết quả</button>
+      <button type="button" id="printRes">In / lưu PDF</button>
+      <button type="button" id="redo">Làm lại từ đầu</button>
+    </div>
+    <div id="copyMsg"></div>`;
+  box.classList.remove("hidden");
+  $("#copyRes").onclick = copyResult;
+  $("#printRes").onclick = () => window.print();
+  $("#redo").onclick = resetAll;
+}
+
+function resultText(){
+  const r = state.result, i = state.info;
+  const lines = [
+    "KẾT QUẢ: " + CFG.result_title,
+    `Họ tên: ${i.hoTen || "-"} | Mã SV: ${i.maSV || "-"} | Lớp: ${i.lop || "-"}`,
+    `Bộ câu: ${modeLabel(state.mode)}`,
+    `Điểm: ${fmtScore(r.score)}/10 (${r.correct}/${r.total} câu đúng)` + (r.pass ? ` — ${r.pass.ok ? "ĐẠT" : "CHƯA ĐẠT"}` : ""),
+    "Theo " + CFG.groups_label + ": " + GROUPS.filter(g => r.groups[g.id]).map(g => `${g.name} ${r.groups[g.id].correct}/${r.groups[g.id].total}`).join("; "),
+    "Bài làm: " + r.per.map(p => isFill(p.n) ? `${p.n}[${shortAns(p.n, p.chosen)}]${p.ok ? "" : "✗"}` : `${p.n}${p.chosen || "-"}${p.ok ? "" : "✗"}`).join(" "),
+    "Thời điểm nộp: " + new Date().toLocaleString("vi-VN")
+  ];
+  return lines.join("\n");
+}
+async function copyResult(){
+  const t = resultText(); let ok = false;
+  try{ await navigator.clipboard.writeText(t); ok = true; }catch(e){
+    try{ const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); }catch(e2){}
+  }
+  $("#copyMsg").innerHTML = ok ? `<p class="okmsg">Đã sao chép. Dán vào tin nhắn/biểu mẫu để gửi giảng viên.</p>` : `<pre class="mono">${esc(t)}</pre>`;
+}
+
+function resetAll(){
+  state.answers = {}; state.graded = false; state.result = null; state.ai = null; warnedOnce = false;
+  saveState();
+  document.body.classList.remove("graded");
+  $("#resultCard").classList.add("hidden"); $("#resultCard").innerHTML = "";
+  $("#submitBox").classList.remove("hidden"); $("#submitWarn").classList.add("hidden");
+  $("#aiOut").innerHTML = ""; $("#aiResult").classList.add("hidden");
+  clearKey(); // máy dùng chung: không để key sang lượt làm bài sau
+  renderQuestions();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ====== SỰ KIỆN ====== */
+$("#qs").addEventListener("change", e => {
+  const t = e.target;
+  if(t.matches && t.matches("select.blank")){ const n = +t.closest(".q").id.slice(1); setBlank(n, +t.dataset.b, t.value === "" ? null : +t.value); return; }
+  if(!t.name || !t.name.startsWith("a") || state.graded) return;
+  state.answers[+t.name.slice(1)] = t.value; saveState(); updateProgress();
+  t.closest(".opts").querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o.contains(t)));
+});
+$("#qs").addEventListener("focusin", e => { const t = e.target; if(t.matches && t.matches("select.blank") && !state.graded){ const n = +t.closest(".q").id.slice(1); ACTIVE[n] = +t.dataset.b; syncFill(n); } });
+$("#qs").addEventListener("click", e => {
+  const c = e.target.closest && e.target.closest(".chip"); if(!c || state.graded) return;
+  const n = +c.closest(".q").id.slice(1), i = +c.dataset.i, a = state.answers[n] || [];
+  const at = a.indexOf(i);
+  if(at >= 0){ setBlank(n, at, null); ACTIVE[n] = at; syncFill(n); return; }   // chạm thẻ đã dùng: gỡ ra
+  let b = ACTIVE[n];
+  if(b == null || a[b] != null){ b = Array.from({length: nBlank(n)}, (_, j) => j).find(j => a[j] == null); }
+  if(b == null) b = ACTIVE[n] != null ? ACTIVE[n] : nBlank(n) - 1;
+  setBlank(n, b, i);
+});
+$("#submitBtn").onclick = () => submit(false);
+$("#topSubmit").onclick = () => submit(false);
+function modeLabel(mode){ return mode === "p12" ? `gói ${PACK12.length} câu` : `đủ ${Q.length} câu`; }
+function renderModes(){
+  if(!PACK12.length) return;
+  const seg = $("#modeSeg");
+  seg.innerHTML = `<label><input type="radio" name="mode" value="full"><span><b>Đủ ${Q.length} câu</b><small>${esc(CFG.full_time || "")}</small></span></label>
+    <label><input type="radio" name="mode" value="p12"><span><b>${esc(CFG.pack_label || "Gói rút gọn")}</b><small>${esc(CFG.pack_time || "")}</small></span></label>`;
+  seg.classList.remove("hidden");
+  seg.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener("change", () => {
+    if(state.graded){ state.mode = r.value; resetAll(); return; }   // đổi bộ câu sau khi nộp => làm lại
+    state.mode = r.value; warnedOnce = false; saveState(); renderQuestions();
+  }));
+}
+function setModeRadio(){ const r = document.querySelector(`input[name="mode"][value="${state.mode}"]`); if(r) r.checked = true; }
+function renderLegend(){
+  if(!CFG.legend_html) return;
+  const box = $("#legendCard");
+  box.innerHTML = CFG.legend_html.replace(/\{\{IMG:(\d+)(?:\|([^}]*))?\}\}/g, (m, id, alt) => figHTML(+id, alt || "Hình quy ước"));
+  box.classList.remove("hidden"); markWide();
+}
+["hoTen","maSV","lop"].forEach(id => $("#" + id).addEventListener("input", e => { state.info[id] = e.target.value.trim(); saveState(); }));
+
+/* phóng to hình */
+function openLB(id){
+  const im = $("#lbImg"); im.src = IMG[id];
+  im.style.width = Math.max(window.innerWidth * (window.innerWidth < 700 ? 1.8 : 1), 300) + "px";
+  $("#lb").classList.remove("hidden"); document.body.style.overflow = "hidden"; $("#lbClose").focus();
+}
+function closeLB(){ $("#lb").classList.add("hidden"); document.body.style.overflow = ""; }
+let swipeX = null;
+document.addEventListener("pointerdown", e => { swipeX = e.clientX; }, true);
+document.addEventListener("click", e => { const f = e.target.closest(".fig"); if(!f) return; if(swipeX !== null && Math.abs(e.clientX - swipeX) > 8) return; openLB(f.dataset.img); });
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") closeLB();
+  if((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("fig")){ e.preventDefault(); openLB(e.target.dataset.img); }
+});
+$("#lbClose").onclick = closeLB;
+
+/* ====== GEMINI ====== */
+const API = "https://generativelanguage.googleapis.com/v1beta";
+let API_KEY = "";               // chỉ giữ trong bộ nhớ, không ghi localStorage
+function getKey(){ return API_KEY; }
+function keyMsg(html, cls){ $("#keyMsg").innerHTML = html ? `<div class="${cls}">${html}</div>` : ""; }
+function keyState(text, cls){ const e = $("#keyState"); e.textContent = text || ""; e.className = "keystate " + (cls || "wait"); }
+$("#showKey").onclick = () => { const i = $("#apiKey"); const show = i.type === "password"; i.type = show ? "text" : "password"; $("#showKey").textContent = show ? "Ẩn" : "Hiện"; $("#showKey").setAttribute("aria-pressed", show); };
+$("#apiKey").addEventListener("input", () => {
+  const v = $("#apiKey").value.trim();
+  if(API_KEY && v !== API_KEY) keyState("Key đã thay đổi — bấm Lưu để dùng key mới.", "wait");
+  else if(API_KEY) keyState("✓ Đã lưu cho phiên này.", "ok");
+  else keyState("", "wait");
+});
+$("#apiKey").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); $("#saveKey").click(); } });
+$("#model").onchange = e => { LS.set(MODELSTORE, e.target.value); updateAIState(); };
+function clearKey(){ API_KEY = ""; $("#apiKey").value = ""; $("#apiKey").type = "password"; $("#showKey").textContent = "Hiện"; keyState(""); keyMsg(""); updateAIState(); }
+
+function friendlyError(status, body){
+  const m = (body && body.error && body.error.message) || "";
+  if(!navigator.onLine) return "Thiết bị đang không có mạng. Phần chấm điểm vẫn dùng được; khi có mạng hãy thử lại phần AI.";
+  if(status === 400 && /API key/i.test(m)) return "Key không hợp lệ. Kiểm tra lại đã dán đủ cả chuỗi chưa (không thừa dấu cách).";
+  if(status === 400 && /location|region|country/i.test(m)) return "Gemini API chưa hỗ trợ ở khu vực mạng hiện tại.";
+  if(status === 403) return "Key không có quyền dùng Gemini API (có thể key bị khoá hoặc chưa bật API). Thử tạo key mới trong AI Studio.";
+  if(status === 404) return "Không tìm thấy mô hình này. Bấm “Lưu API key” ở đầu trang để tải lại danh sách mô hình, rồi chọn lại.";
+  if(status === 429) return "Đã hết lượt miễn phí tạm thời. Đợi khoảng một phút (hoặc sang ngày) rồi thử lại.";
+  if(status >= 500) return "Máy chủ Gemini đang bận. Thử lại sau ít phút.";
+  return "Lỗi khi gọi Gemini" + (status ? ` (mã ${status})` : "") + (m ? ": " + m : ".");
+}
+async function gfetch(url, opts, ms){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms || 90000);
+  try{
+    const r = await fetch(url, Object.assign({}, opts, {signal: ctl.signal}));
+    let body = null; try{ body = await r.json(); }catch(e){}
+    return {status: r.status, ok: r.ok, body};
+  }catch(e){
+    return {status: 0, ok: false, body: {error: {message: e.name === "AbortError" ? "Quá thời gian chờ." : "Không kết nối được tới máy chủ."}}};
+  }finally{ clearTimeout(t); }
+}
+
+const MODEL_LABELS = {"gemini-flash-lite-latest":"Gemini Flash-Lite — miễn phí, nhẹ & nhanh nhất","gemini-flash-latest":"Gemini Flash — giải thích kỹ hơn, vẫn miễn phí"};
+function fillModels(list){
+  const sel = $("#model"), cur = sel.value;
+  const known = Object.keys(MODEL_LABELS).filter(n => !list || list.includes(n));
+  const others = (list || []).filter(n => !MODEL_LABELS[n] && /flash|pro/i.test(n)).sort().reverse();
+  sel.innerHTML = known.map(n => `<option value="${n}">${esc(MODEL_LABELS[n])}</option>`).join("")
+    + (others.length ? `<optgroup label="Mô hình khác key này dùng được">${others.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}</optgroup>` : "");
+  const all = [...sel.options].map(o => o.value);
+  sel.value = all.includes(cur) ? cur : (all.find(n => /flash-lite/i.test(n)) || all[0]);
+  LS.set(MODELSTORE, sel.value);
+}
+$("#saveKey").onclick = async () => {
+  const key = $("#apiKey").value.trim();
+  if(!key){ keyState("Hãy dán API key vào ô trước.", "bad"); keyMsg(""); return; }
+  if(/\s/.test(key)){ keyState("Key có khoảng trắng ở giữa — kiểm tra lại khi dán.", "bad"); return; }
+  $("#saveKey").disabled = true; keyMsg("");
+  keyState("Đang kiểm tra key…", "wait");
+  if(!navigator.onLine){
+    API_KEY = key; $("#saveKey").disabled = false;
+    keyState("✓ Đã lưu cho phiên này (chưa kiểm tra được vì không có mạng).", "ok"); updateAIState(); return;
+  }
+  const r = await gfetch(`${API}/models?pageSize=200`, {headers: {"x-goog-api-key": key}}, 20000);
+  $("#saveKey").disabled = false;
+  if(r.ok){
+    const models = ((r.body && r.body.models) || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
+      .map(m => m.name.replace(/^models\//, ""))
+      .filter(n => /gemini/i.test(n) && !/(image|tts|audio|live|embedding|vision|aqa|robotics|computer)/i.test(n));
+    if(models.length) fillModels(models);
+    API_KEY = key; keyState("✓ Đã lưu cho phiên này.", "ok");
+  }else if(r.status === 0){
+    API_KEY = key; keyState("✓ Đã lưu cho phiên này (chưa kiểm tra được với Google).", "ok");
+  }else{
+    API_KEY = ""; keyState("Chưa lưu.", "bad"); keyMsg(esc(friendlyError(r.status, r.body)), "err");
+  }
+  updateAIState();
+};
+function updateAIState(){
+  const st = $("#aiKeyState"); if(!st) return;
+  const lab = $("#model").selectedOptions[0] ? $("#model").selectedOptions[0].textContent.split(" — ")[0] : $("#model").value;
+  st.innerHTML = API_KEY ? `Đang dùng key đã lưu ở đầu trang · mô hình <b>${esc(lab)}</b>.`
+    : `Chưa có API key. <a href="#aiSetup">Nhập key ở mục “Trợ lý AI Gemini” đầu trang</a> rồi quay lại đây.`;
+  $("#askAI").disabled = !state.graded;
+}
+
+const SYS = CFG.sys + `
+
+Chỉ trả về MỘT đối tượng JSON hợp lệ, không kèm chữ nào khác, theo đúng cấu trúc:
+{
+ "nhan_xet_chung": "2-3 câu nhận xét tổng quát, động viên, nêu điểm mạnh và lỗ hổng chính",
+ "giai_thich": [
+   {"cau": <số câu>,
+    "vi_sao_sai": "chỉ ra chính xác nhầm lẫn khiến em chọn phương án đó (hoặc vì sao bỏ trống là mất điểm), 1-3 câu",
+    "quy_tac": "quy tắc, định nghĩa hoặc khái niệm của buổi áp dụng, phát biểu ngắn gọn",
+    "vi_du": "${CFG.ai_vi_du}",
+    "meo_nho": "một mẹo ngắn để không nhầm lần sau"}
+ ],
+ "ke_hoach_tuan_toi": {
+   "uu_tien": ["tên nhóm cần luyện nhất", "..."],
+   "viec_can_lam": [
+     {"buoi": "Thứ 2 (hoặc Ngày 1)", "noi_dung": "việc cụ thể, có tham chiếu slide/bài tập được cung cấp", "thoi_luong": "ví dụ 20 phút", "dau_hieu_hoan_thanh": "làm sao biết đã đạt"}
+   ],
+   "bai_tu_luyen": "${CFG.ai_bai_tu_luyen}"
+ }
+}
+Mỗi câu sai/bỏ trống phải có đúng một phần tử trong "giai_thich", theo thứ tự số câu. Kế hoạch gồm 4-6 việc, tổng khoảng 2-3 giờ trong tuần, ưu tiên nhóm có tỉ lệ đúng thấp nhất.`;
+
+function buildPrompt(){
+  const r = state.result;
+  const stats = GROUPS.filter(g => r.groups[g.id]).map(g => {
+    const x = r.groups[g.id]; return `- ${g.name}: ${x.correct}/${x.total} đúng (${Math.round(x.correct / x.total * 100)}%). Tài liệu ôn: ${g.ref}`;
+  }).join("\n");
+  const wrong = r.per.filter(p => !p.ok).map(p => {
+    const q = QMAP[p.n], k = KEY[p.n];
+    return `### Câu ${p.n} (nhóm: ${q.gs.map(g => GMAP[g].name).join("; ")})
+Đề: ${q.t.replace(/\*\*/g, "")}${q.f ? " [câu có hình; nội dung hình được mô tả trong đề và lời giải]" : ""}
+${q.type === "fill" ? "Đoạn mã (ô trống ghi (1), (2)...):\n" + q.code.map(l => l.map(x => typeof x === "string" ? x : `(${x.b + 1})____`).join(" ")).join("\n") + "\nDanh sách từ khoá (có nhiễu): " + q.bank.join(", ")
+  + "\nHọc sinh điền: " + ansText(p.n, p.chosen) + "\nĐáp án đúng: " + keyText(p.n) + (KEY[p.n].alt ? "\nCũng chấp nhận: " + KEY[p.n].alt.map(x => x.join(" ")).join("; ") : "")
+  : blocksText(q) + q.o.map((o,i) => `${LET[i]}. ${o}`).join("\n") + `\nHọc sinh chọn: ${p.chosen || "(bỏ trống)"}\nĐáp án đúng: ${p.key}`}
+Lời giải của giảng viên: ${k.e}${k.afc ? "\nHình đáp án: " + k.afc : ""}`;
+  }).join("\n\n");
+  return `Bài làm: ${CFG.result_title}, ${modeLabel(state.mode)}; đúng ${r.correct}/${r.total}; điểm ${fmtScore(r.score)}/10.
+
+Tỉ lệ đúng theo ${CFG.groups_label}:
+${stats}
+
+${wrong ? "Các câu sai hoặc bỏ trống:\n\n" + wrong : "Học sinh đúng tất cả. Mảng giai_thich để rỗng; kế hoạch tuần tới hãy gợi ý luyện nâng cao (" + CFG.ai_advanced + ")."}`;
+}
+
+function parseJSON(text){
+  let t = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+  try{ return JSON.parse(t); }catch(e){}
+  const a = t.indexOf("{"), b = t.lastIndexOf("}");
+  if(a >= 0 && b > a){ try{ return JSON.parse(t.slice(a, b + 1)); }catch(e){} }
+  return null;
+}
+
+$("#askAI").onclick = async () => {
+  const out = $("#aiOut");
+  if(!state.graded){ out.innerHTML = `<div class="err">Hãy nộp bài trước.</div>`; return; }
+  const key = getKey();
+  if(!key){ out.innerHTML = `<div class="err">Chưa có API key. Lên mục “Trợ lý AI Gemini” ở đầu trang, dán key và bấm <b>Lưu API key</b>, rồi quay lại bấm nút này.</div>`; $("#howKey").open = true; $("#aiSetup").scrollIntoView({behavior:"smooth"}); return; }
+  if(!navigator.onLine){ out.innerHTML = `<div class="err">${friendlyError(0)}</div>`; return; }
+  const model = $("#model").value || "gemini-flash-lite-latest";
+  $("#askAI").disabled = true;
+  out.innerHTML = `<p class="note"><span class="spinner"></span>AI đang đọc bài làm (thường 10–40 giây)…</p>`;
+  const body = {
+    systemInstruction: {parts: [{text: SYS}]},
+    contents: [{role: "user", parts: [{text: buildPrompt()}]}],
+    generationConfig: {temperature: 0.4, responseMimeType: "application/json"}
+  };
+  const r = await gfetch(`${API}/models/${encodeURIComponent(model)}:generateContent`, {
+    method: "POST", headers: {"Content-Type": "application/json", "x-goog-api-key": key}, body: JSON.stringify(body)
+  }, 120000);
+  $("#askAI").disabled = false;
+  if(!r.ok){ out.innerHTML = `<div class="err">${esc(friendlyError(r.status, r.body))}</div>`; return; }
+  const cand = r.body && r.body.candidates && r.body.candidates[0];
+  const text = cand && cand.content && (cand.content.parts || []).filter(p => !p.thought && p.text).map(p => p.text).join("");
+  if(!text){
+    const why = (r.body && r.body.promptFeedback && r.body.promptFeedback.blockReason) || (cand && cand.finishReason) || "";
+    out.innerHTML = `<div class="err">AI không trả lời${why ? " (" + esc(why) + ")" : ""}. Thử bấm lại.</div>`; return;
+  }
+  const data = parseJSON(text);
+  state.ai = data ? {json: data} : {raw: text};
+  saveState();
+  renderAI(state.ai);
+};
+
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+function renderAI(ai){
+  const out = $("#aiOut"); out.innerHTML = "";
+  if(ai.raw){ out.appendChild(el("h3", null, "Phản hồi của AI")); out.appendChild(el("pre", "mono", ai.raw)); return; }
+  const d = ai.json || {};
+  out.appendChild(el("h3", null, "Nhận xét của trợ giảng AI"));
+  if(d.nhan_xet_chung) out.appendChild(el("p", null, d.nhan_xet_chung));
+  const items = Array.isArray(d.giai_thich) ? d.giai_thich : [];
+  if(items.length) out.appendChild(el("h3", null, "Giải thích từng lỗi"));
+  items.forEach(it => {
+    const box = el("div", "ai-item");
+    const n = +it.cau; const p = state.result.per.find(x => x.n === n);
+    box.appendChild(el("h4", null, `Câu ${it.cau}` + (p ? (isFill(p.n) ? ` — em điền ${shortAns(p.n, p.chosen)}, đúng là ${KEY[p.n].k.join("/")}` : ` — em chọn ${p.chosen || "(trống)"}, đúng là ${p.key}`) : "")));
+    const dl = el("dl");
+    [["Vì sao sai", it.vi_sao_sai], ["Quy tắc áp dụng", it.quy_tac], ["Ví dụ", it.vi_du], ["Mẹo nhớ", it.meo_nho]].forEach(([k, v]) => {
+      if(!v) return; dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, String(v)));
+    });
+    box.appendChild(dl); out.appendChild(box);
+  });
+  const plan = d.ke_hoach_tuan_toi;
+  if(plan){
+    out.appendChild(el("h3", null, "Việc cần luyện tuần tới"));
+    if(Array.isArray(plan.uu_tien) && plan.uu_tien.length) out.appendChild(el("p", null, "Ưu tiên: " + plan.uu_tien.join(" → ")));
+    const ol = el("ol", "plan");
+    (plan.viec_can_lam || []).forEach(v => {
+      const li = el("li");
+      li.appendChild(el("b", null, [v.buoi, v.thoi_luong].filter(Boolean).join(" · ") + ": "));
+      li.appendChild(document.createTextNode(v.noi_dung || ""));
+      if(v.dau_hieu_hoan_thanh){ li.appendChild(el("br")); li.appendChild(el("span", "note", "Hoàn thành khi: " + v.dau_hieu_hoan_thanh)); }
+      ol.appendChild(li);
+    });
+    out.appendChild(ol);
+    if(plan.bai_tu_luyen){ const b = el("div", "ai-item"); b.appendChild(el("h4", null, "Bài tự luyện")); b.appendChild(el("p", "mono", plan.bai_tu_luyen)); out.appendChild(b); }
+  }
+  out.appendChild(el("p", "note", "Nội dung do AI tạo, có thể sai sót. Khi AI và lời giải của giảng viên khác nhau, lấy lời giải của giảng viên làm chuẩn."));
+}
+
+/* ====== KHỞI ĐỘNG ====== */
+function init(){
+  loadState();
+  LS.del(KEYSTORE); // xoá key do bản cũ có thể đã ghi nhớ
+  $("#apiKey").value = ""; // chặn trình duyệt tự điền lại sau khi tải lại trang
+  const m = LS.get(MODELSTORE); if(m){ const sel = $("#model"); if(![...sel.options].some(o => o.value === m)) sel.add(new Option(m, m)); sel.value = m; }
+  updateAIState();
+  if(!PACK12.length) state.mode = "full";
+  renderModes(); setModeRadio(); renderLegend();
+  ["hoTen","maSV","lop"].forEach(id => $("#" + id).value = state.info[id] || "");
+  renderQuestions();
+  if(location.hash === "#kiemtra") runSelfTest();
+}
+
+/* ====== CHẾ ĐỘ TỰ KIỂM TRA CHO GIẢNG VIÊN: mở file với đuôi #kiemtra ====== */
+function runSelfTest(){
+  SAVE_ENABLED = false;
+  const saved = JSON.parse(JSON.stringify(state));
+  const rows = []; const T = (name, ok, detail) => rows.push({name, ok, detail: detail || ""});
+  const all = Q.map(q => q.n), N = all.length;
+  // 1. Dữ liệu so với phiếu
+  T(`Có đủ ${N} câu, đánh số liên tiếp ${all[0]}–${all[N - 1]}`, N === CFG.n && all.every((n,i) => n === all[0] + i));
+  const mcQ = Q.filter(q => q.type !== "fill"), fillQ = Q.filter(q => q.type === "fill");
+  if(mcQ.length) T(`${mcQ.length} câu chọn: mỗi câu 4 phương án, đáp án thuộc A–D`, mcQ.every(q => q.o.length === 4 && LET.includes(KEY[q.n].k)));
+  if(fillQ.length){
+    const cnt = (arr) => arr.reduce((m, w) => (m[w] = (m[w] || 0) + 1, m), {});
+    const bad = fillQ.filter(q => { const nb = q.code.flat().filter(x => typeof x !== "string").length, bc = cnt(q.bank);
+      return nb !== KEY[q.n].k.length || [KEY[q.n].k].concat(KEY[q.n].alt || []).some(k => Object.entries(cnt(k)).some(([w, c]) => (bc[w] || 0) < c)); }).map(q => q.n);
+    T(`${fillQ.length} câu điền mã: số ô = số từ đáp án, từ đáp án đều có trong danh sách từ khoá`, bad.length === 0, bad.join(" "));
+  }
+  const keyStr = all.map(n => isFill(n) ? KEY[n].k.join("/") : KEY[n].k).join(fillQ.length ? " " : "");
+  if(CFG.doc_key) T("Đáp án trong file khớp chuỗi/bảng đáp án của phiếu", keyStr === CFG.doc_key, keyStr);
+  if(CFG.dist){ const dist = LET.map(L => all.filter(n => KEY[n].k === L).length).join(",");
+    T(`Phân bố đáp án khớp phiếu (A,B,C,D = ${CFG.dist})`, dist === CFG.dist, dist); }
+  if(PACK12.length && CFG.pack_key) T("Đáp án gói rút gọn khớp phiếu", PACK12.map(n => KEY[n].k).join("") === CFG.pack_key, PACK12.map(n => KEY[n].k).join(""));
+  T("Mọi hình đề, hình đáp án, hình quy ước đều có trong file",
+    Q.every(q => !q.f || IMG[q.f]) && Q.every(q => (q.blocks || []).every(b => !b.img || IMG[b.img])) && all.every(n => !KEY[n].af || IMG[KEY[n].af]) &&
+    [...(CFG.legend_html || "").matchAll(/\{\{IMG:(\d+)/g)].every(m => IMG[m[1]]));
+  T("Mỗi câu thuộc ít nhất một nhóm có thật", Q.every(q => q.gs.length > 0 && q.gs.every(g => GMAP[g])));
+  if(CFG.cov) T("Câu thuộc từng nhóm khớp bảng phủ của phiếu",
+    GROUPS.every(g => JSON.stringify(Q.filter(q => q.gs.includes(g.id)).map(q => q.n)) === JSON.stringify(CFG.cov[g.id] || [])));
+  // 2. Chấm điểm thuần, từng bộ câu
+  const modes = PACK12.length ? ["full", "p12"] : ["full"];
+  modes.forEach(mode => {
+    const ids = idsFor(mode), M = ids.length, label = `[${modeLabel(mode)}]`;
+    const right = {}; ids.forEach(n => right[n] = rightAns(n));
+    const g1 = grade(right, ids);
+    T(`${label} Điền đúng hết → ${M}/${M}, 10 điểm`, g1.correct === M && g1.score === 10, `${g1.correct}/${g1.total}, ${fmtScore(g1.score)} điểm`);
+    T(`${label} Điền đúng hết → mọi nhóm 100%`, Object.values(g1.groups).every(g => g.correct === g.total));
+    if(mode === "p12") T(`${label} Điền đúng hết → Đạt tiêu chí`, !!(g1.pass && g1.pass.ok));
+    const wrong = {}; ids.forEach(n => wrong[n] = wrongAns(n));
+    const g0 = grade(wrong, ids);
+    T(`${label} Điền sai hết → 0 điểm`, g0.correct === 0 && g0.score === 0);
+    T(`${label} Bỏ trống hết → 0 điểm`, grade({}, ids).score === 0);
+    const half = {}; ids.forEach((n,i) => half[n] = i % 2 ? wrong[n] : right[n]);
+    const gh = grade(half, ids), H = Math.ceil(M / 2);
+    T(`${label} Đúng ${H} câu xen kẽ → ${H}/${M}, ${fmtScore(H * 10 / M)} điểm`, gh.correct === H && Math.abs(gh.score - H * 10 / M) < 1e-9, `${gh.correct}/${gh.total}, ${fmtScore(gh.score)} điểm`);
+  });
+  if(PACK12.length && PACK12_RULE.need.length){
+    const r0 = PACK12_RULE.need[0], p = {};
+    PACK12.forEach(n => p[n] = r0.q.includes(n) ? wrongAns(n) : rightAns(n));
+    const gp = grade(p, PACK12);
+    T(`[gói] Sai hết câu nhóm ${r0.name} → Chưa đạt, báo thiếu ${r0.name}`, !!(gp.pass && !gp.pass.ok && gp.pass.missing.includes(r0.name)), gp.pass ? gp.pass.missing.join(", ") : "");
+  }
+  // 3. Từng câu: chỉ phương án đúng mới được điểm
+  const bad = []; let cases = 0;
+  all.filter(n => !isFill(n)).forEach(n => LET.forEach(L => { cases++; const g = grade({[n]: L}, [n]); if((g.correct === 1) !== (L === KEY[n].k)) bad.push(n + L); }));
+  if(mcQ.length) T(`Câu chọn: chỉ phương án đúng được tính điểm (${cases} trường hợp)`, bad.length === 0, bad.join(" "));
+  const badF = []; let casesF = 0;
+  all.filter(isFill).forEach(n => {
+    const r = rightAns(n), bank = QMAP[n].bank;
+    casesF++; if(grade({[n]: r}, [n]).correct !== 1) badF.push(n + ":đúng");
+    r.forEach((_, b) => {
+      const e = r.slice(); e[b] = null; casesF++; if(grade({[n]: e}, [n]).correct !== 0) badF.push(n + ":trống" + (b + 1));
+      bank.forEach((w, j) => { if(r.includes(j) || w === KEY[n].k[b]) return; const x = r.slice(); x[b] = j; casesF++;
+        if(grade({[n]: x}, [n]).correct === 1 && !isRight(n, x)) badF.push(n + ":" + (b + 1)); if(grade({[n]: x}, [n]).correct === 1 && !(KEY[n].alt || []).length) badF.push(n + ":" + (b + 1) + w); });
+    });
+  });
+  if(fillQ.length) T(`Câu điền mã: chỉ tính đúng khi mọi ô đúng; thiếu một ô hoặc thay một ô bằng từ khác đều sai (${casesF} trường hợp)`, badF.length === 0, badF.join(" "));
+  // 4. Đầu–cuối trên giao diện: bấm chọn đúng hết rồi bấm Nộp
+  modes.forEach(mode => {
+    state = {mode, answers:{}, graded:false, result:null, info:{hoTen:"",maSV:"",lop:""}, ai:null}; warnedOnce = false;
+    setModeRadio(); document.body.classList.remove("graded"); $("#submitBox").classList.remove("hidden");
+    renderQuestions();
+    const ids = idsFor(mode), M = ids.length;
+    ids.forEach(n => {
+      if(!isFill(n)){ document.querySelector(`#q${n} input[value="${KEY[n].k}"]`).click(); return; }
+      rightAns(n).forEach((i, b) => { const sel = document.querySelector(`#q${n} select.blank[data-b="${b}"]`); sel.value = String(i); sel.dispatchEvent(new Event("change", {bubbles: true})); });
+    });
+    $("#submitBtn").click();
+    const sv = $("#scoreVal") && $("#scoreVal").textContent, cnt = $("#scoreCount") && $("#scoreCount").textContent;
+    T(`[Giao diện, ${modeLabel(mode)}] Bấm chọn đúng hết + Nộp → hiện 10 / 10`, sv === "10" && cnt.includes(`${M}/${M}`), `Hiển thị: ${sv} điểm ${cnt}`);
+  });
+  // khôi phục bài đang làm
+  state = saved; SAVE_ENABLED = true; warnedOnce = false;
+  document.body.classList.remove("graded"); $("#resultCard").classList.add("hidden"); $("#aiResult").classList.add("hidden"); $("#submitBox").classList.remove("hidden");
+  setModeRadio(); renderQuestions();
+  const pass = rows.every(r => r.ok);
+  const box = $("#selftest");
+  box.innerHTML = `<h2>Tự kiểm tra chấm điểm: <span class="${pass ? "P" : "F"}">${pass ? "TẤT CẢ ĐẠT" : "CÓ LỖI"}</span> (${rows.filter(r => r.ok).length}/${rows.length})</h2>
+    <table><thead><tr><th>Kiểm tra</th><th>Kết quả</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.name)}${r.detail ? `<br><span class="note">${esc(r.detail)}</span>` : ""}</td><td class="${r.ok ? "P" : "F"}">${r.ok ? "ĐẠT" : "LỖI"}</td></tr>`).join("")}</tbody></table>
+    <p class="note">Chế độ này không ghi đè bài đang làm. Bỏ “#kiemtra” khỏi địa chỉ để trở lại bình thường.</p>`;
+  box.classList.remove("hidden");
+  window.__SELFTEST__ = {pass, rows};
+  console.log("SELFTEST", pass ? "PASS" : "FAIL", rows);
+}
+init();
+</script>
+</body>
+</html>
